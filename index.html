@@ -248,67 +248,7 @@ footer {
     <button class="filter" data-filter="ETC">ETC.</button>
   </div>
 
-  <div id="list">
-    <article class="qa" data-category="INTERVIEW">
-      <time class="date">2026.12.15</time>
-      <div>
-        <span class="category">INTERVIEW</span>
-        <p class="question">가장 좋아하는 계절은?</p>
-        <p class="answer">디자인 확인용 임시 답변입니다.</p>
-      </div>
-      <span class="arrow">›</span>
-    </article>
-
-    <article class="qa" data-category="LIVE">
-      <time class="date">2026.12.14</time>
-      <div>
-        <span class="category">LIVE</span>
-        <p class="question">요즘 즐겨 듣는 노래는?</p>
-        <p class="answer">디자인 확인용 임시 답변입니다.</p>
-      </div>
-      <span class="arrow">›</span>
-    </article>
-
-    <article class="qa" data-category="MAGAZINE">
-      <time class="date">2026.11.28</time>
-      <div>
-        <span class="category">MAGAZINE</span>
-        <p class="question">최근 새롭게 빠진 취미가 있나요?</p>
-        <p class="answer">디자인 확인용 임시 답변입니다.</p>
-      </div>
-      <span class="arrow">›</span>
-    </article>
-
-    <article class="qa" data-category="INTERVIEW">
-      <time class="date">2026.11.20</time>
-      <div>
-        <span class="category">INTERVIEW</span>
-        <p class="question">촬영이 없는 날에는 주로 무엇을 하나요?</p>
-        <p class="answer">디자인 확인용 임시 답변입니다.</p>
-      </div>
-      <span class="arrow">›</span>
-    </article>
-
-    <article class="qa" data-category="ETC">
-      <time class="date">2026.10.09</time>
-      <div>
-        <span class="category">ETC.</span>
-        <p class="question">팬들에게 추천하고 싶은 것이 있다면?</p>
-        <p class="answer">디자인 확인용 임시 답변입니다.</p>
-      </div>
-      <span class="arrow">›</span>
-    </article>
-
-    <article class="qa" data-category="LIVE">
-      <time class="date">2026.09.30</time>
-      <div>
-        <span class="category">LIVE</span>
-        <p class="question">요즘 가장 행복했던 순간은?</p>
-        <p class="answer">디자인 확인용 임시 답변입니다.</p>
-      </div>
-      <span class="arrow">›</span>
-    </article>
-  </div>
+  <div id="list"> </div>
 
   <div class="empty" id="empty">검색 결과가 없습니다.</div>
 </main>
@@ -318,21 +258,23 @@ footer {
 
 <script>
 const search = document.getElementById('search');
-const items = [...document.querySelectorAll('.qa')];
 const buttons = [...document.querySelectorAll('.filter')];
 let active = 'ALL';
 
 function update() {
   const word = search.value.trim().toLowerCase();
+  const items = [...document.querySelectorAll('#list .qa')];
   let visible = 0;
 
   items.forEach(item => {
     const categoryOK =
       active === 'ALL' || item.dataset.category === active;
+
     const textOK = item.innerText.toLowerCase().includes(word);
     const show = categoryOK && textOK;
 
     item.style.display = show ? 'grid' : 'none';
+
     if (show) visible++;
   });
 
@@ -345,14 +287,12 @@ search.addEventListener('input', update);
 buttons.forEach(button => {
   button.addEventListener('click', () => {
     active = button.dataset.filter;
-    buttons.forEach(b => b.classList.toggle('active', b === button));
-    update();
-  });
-});
 
-items.forEach(item => {
-  item.addEventListener('click', () => {
-    item.classList.toggle('open');
+    buttons.forEach(b => {
+      b.classList.toggle('active', b === button);
+    });
+
+    update();
   });
 });
 </script>
@@ -364,7 +304,69 @@ const SUPABASE_URL = 'https://bytbimkoqdmouktdrhrf.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_3UjIqGgABpO2xwUV1-2Lqw_DT10X_2J';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+  async function loadQuestions() {
+  const list = document.getElementById('list');
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
 
+  list.innerHTML = '<p style="text-align:center;padding:30px;color:#a3949b;">질문을 불러오는 중...</p>';
+
+  const { data, error } = await supabase
+    .from('qa_entries')
+    .select('*')
+    .order('qa_date', { ascending: false });
+
+  if (error) {
+    console.error('Q&A 불러오기 오류:', error);
+    list.innerHTML = '<p style="text-align:center;padding:30px;color:#a3949b;">질문을 불러오지 못했습니다.</p>';
+    count.textContent = '—';
+    return;
+  }
+
+  list.innerHTML = '';
+  count.textContent = String(data.length).padStart(2, '0');
+
+  data.forEach(entry => {
+    const article = document.createElement('article');
+    article.className = 'qa';
+    article.dataset.category = entry.category || 'ETC';
+
+    const date = document.createElement('time');
+    date.className = 'date';
+    date.textContent = entry.qa_date || '';
+
+    const content = document.createElement('div');
+
+    const category = document.createElement('span');
+    category.className = 'category';
+    category.textContent = entry.category || 'ETC';
+
+    const question = document.createElement('p');
+    question.className = 'question';
+    question.textContent = entry.question || '';
+
+    const answer = document.createElement('p');
+    answer.className = 'answer';
+    answer.textContent = entry.answer || '';
+
+    const arrow = document.createElement('span');
+    arrow.className = 'arrow';
+    arrow.textContent = '›';
+
+    content.append(category, question, answer);
+    article.append(date, content, arrow);
+
+    article.addEventListener('click', () => {
+      article.classList.toggle('open');
+    });
+
+    list.appendChild(article);
+  });
+
+    update();
+}
+
+loadQuestions();
 const loginBox = document.createElement('section');
 loginBox.id = 'login-box';
 
