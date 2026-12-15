@@ -374,10 +374,92 @@ if (isAdmin) {
   deleteButton.textContent = '삭제';
   deleteButton.type = 'button';
 
-  editButton.addEventListener('click', (event) => {
-    event.stopPropagation();
-    alert('수정 기능은 다음 단계에서 연결할게!');
+  
+editButton.addEventListener('click', (event) => {
+  event.stopPropagation();
+
+  document.getElementById('edit-form')?.remove();
+
+  const editForm = document.createElement('div');
+  editForm.id = 'edit-form';
+  editForm.style.cssText = `
+    background: #fffaf9;
+    border: 1px solid #eadde1;
+    padding: 24px;
+    margin: 20px 0;
+    border-radius: 12px;
+  `;
+
+  editForm.innerHTML = `
+    <h3 style="font-family:serif;color:#705560;">질문 수정</h3>
+
+    <label>날짜</label>
+    <input id="edit-date" type="date" style="display:block;width:100%;padding:10px;margin:8px 0 16px;box-sizing:border-box;">
+
+    <label>카테고리</label>
+    <select id="edit-category" style="display:block;width:100%;padding:10px;margin:8px 0 16px;box-sizing:border-box;">
+      <option value="INTERVIEW">INTERVIEW</option>
+      <option value="LIVE">LIVE</option>
+      <option value="MAGAZINE">MAGAZINE</option>
+      <option value="ETC">ETC</option>
+    </select>
+
+    <label>질문</label>
+    <textarea id="edit-question" style="display:block;width:100%;padding:10px;margin:8px 0 16px;box-sizing:border-box;"></textarea>
+
+    <label>답변</label>
+    <textarea id="edit-answer" style="display:block;width:100%;padding:10px;margin:8px 0 16px;box-sizing:border-box;"></textarea>
+
+    <label>출처</label>
+    <input id="edit-source" style="display:block;width:100%;padding:10px;margin:8px 0 16px;box-sizing:border-box;">
+
+    <button id="update-question">수정 저장</button>
+    <button id="cancel-edit">취소</button>
+    <p id="edit-message"></p>
+  `;
+
+  article.after(editForm);
+
+  document.getElementById('edit-date').value = entry.qa_date || '';
+  document.getElementById('edit-category').value = entry.category || 'ETC';
+  document.getElementById('edit-question').value = entry.question || '';
+  document.getElementById('edit-answer').value = entry.answer || '';
+  document.getElementById('edit-source').value = entry.source || '';
+
+document.getElementById('update-question').addEventListener('click', async () => {
+  const qa_date = document.getElementById('edit-date').value;
+  const category = document.getElementById('edit-category').value;
+  const question = document.getElementById('edit-question').value.trim();
+  const answer = document.getElementById('edit-answer').value.trim();
+  const source = document.getElementById('edit-source').value.trim();
+  const message = document.getElementById('edit-message');
+
+  if (!qa_date || !question || !answer) {
+    message.textContent = '날짜, 질문, 답변을 입력해 주세요.';
+    return;
+  }
+
+  message.textContent = '수정 중...';
+
+  const { error } = await supabase
+    .from('qa_entries')
+    .update({ qa_date, category, question, answer, source })
+    .eq('id', entry.id);
+
+  if (error) {
+    console.error(error);
+    message.textContent = '수정 실패: ' + error.message;
+    return;
+  }
+
+  await loadQuestions();
+});
+
+  document.getElementById('cancel-edit').addEventListener('click', () => {
+    editForm.remove();
   });
+});
+
 
   deleteButton.addEventListener('click', async (event) => {
     event.stopPropagation();
