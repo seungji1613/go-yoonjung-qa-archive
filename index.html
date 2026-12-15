@@ -436,7 +436,7 @@ document.getElementById('visitor-button').addEventListener('click', async () => 
 
   message.textContent = '확인 중...';
 
-  const { data, error } = await supabase.functions.invoke('swift-prcesor', {
+  const { data, error } = await supabase.functions.invoke('swift-processor', {
     body: { pin }
   });
 
