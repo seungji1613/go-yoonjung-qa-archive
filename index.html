@@ -592,8 +592,10 @@ adminPanel.innerHTML = `
       cursor:pointer;
       font-family:inherit;
     ">+ 질문 추가</button>
-  </div>
+    </div>
 `;
+
+document.querySelector('#list').before(adminPanel);
 
 document.getElementById('export-csv').addEventListener('click', async () => {
   const { data, error } = await supabase
@@ -737,8 +739,6 @@ csvInput.addEventListener('change', async () => {
     csvInput.value = '';
   }
 });
-a
-document.querySelector('#list').before(adminPanel);
 
 const addForm = document.createElement('div');
 addForm.id = 'add-form';
@@ -750,7 +750,6 @@ addForm.style.cssText = `
   margin: 20px 0;
   border-radius: 12px;
 `;
-
 addForm.innerHTML = `
   <h3 style="font-family:serif;color:#705560;">새 질문 등록</h3>
 
