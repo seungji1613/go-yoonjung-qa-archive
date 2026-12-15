@@ -356,5 +356,17 @@ items.forEach(item => {
   });
 });
 </script>
+  
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = '여기에_프로젝트_URL';
+const SUPABASE_KEY = '여기에_Publishable_Key';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+console.log('Supabase 연결 준비 완료');
+</script>
+
 </body>
 </html>
