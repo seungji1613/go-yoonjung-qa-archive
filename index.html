@@ -325,7 +325,8 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
   list.innerHTML = '';
   count.textContent = String(data.length).padStart(2, '0');
-
+const { data: { session } } = await supabase.auth.getSession();
+const isAdmin = session?.user?.app_metadata?.role === 'admin';
   data.forEach(entry => {
     const article = document.createElement('article');
     article.className = 'qa';
@@ -356,9 +357,50 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
     content.append(category, question, answer);
     article.append(date, content, arrow);
 
-    article.addEventListener('click', () => {
-      article.classList.toggle('open');
-    });
+    
+article.addEventListener('click', () => {
+  article.classList.toggle('open');
+});
+
+if (isAdmin) {
+  const actions = document.createElement('div');
+  actions.style.cssText = 'margin-top:15px; display:flex; gap:8px;';
+
+  const editButton = document.createElement('button');
+  editButton.textContent = '수정';
+  editButton.type = 'button';
+
+  const deleteButton = document.createElement('button');
+  deleteButton.textContent = '삭제';
+  deleteButton.type = 'button';
+
+  editButton.addEventListener('click', (event) => {
+    event.stopPropagation();
+    alert('수정 기능은 다음 단계에서 연결할게!');
+  });
+
+  deleteButton.addEventListener('click', async (event) => {
+    event.stopPropagation();
+
+    if (!confirm('이 질문을 정말 삭제할까요?')) return;
+
+    const { error } = await supabase
+      .from('qa_entries')
+      .delete()
+      .eq('id', entry.id);
+
+    if (error) {
+      alert('삭제 실패: ' + error.message);
+      return;
+    }
+
+    await loadQuestions();
+  });
+
+  actions.append(editButton, deleteButton);
+  content.appendChild(actions);
+}
+
 
     list.appendChild(article);
   });
