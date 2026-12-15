@@ -366,7 +366,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
     update();
 }
 
-loadQuestions();
 const loginBox = document.createElement('section');
 loginBox.id = 'login-box';
 
@@ -447,11 +446,13 @@ document.getElementById('visitor-button').addEventListener('click', async () => 
     return;
   }
 
-  const { error: sessionError } = await supabase.auth.setSession(data.session);
+const { error: sessionError } = await supabase.auth.setSession(data.session);
 
-  if (sessionError) {
-    message.textContent = '로그인 처리에 실패했습니다.';
-  }
+if (sessionError) {
+  message.textContent = '로그인 처리에 실패했습니다.';
+} else {
+  await loadQuestions();
+}
 });
 
 document.getElementById('admin-button').addEventListener('click', async () => {
@@ -471,19 +472,21 @@ document.getElementById('admin-button').addEventListener('click', async () => {
     return;
   }
 
-  if (data.user?.app_metadata?.role !== 'admin') {
-    await supabase.auth.signOut();
-    message.textContent = '관리자 권한이 없는 계정입니다.';
-    return;
-  }
-  
-  loginBox.remove();
+ if (data.user?.app_metadata?.role !== 'admin') {
+  await supabase.auth.signOut();
+  message.textContent = '관리자 권한이 없는 계정입니다.';
+  return;
+}
+
+await loadQuestions();
+loginBox.remove();
 });
 
 const { data: { session } } = await supabase.auth.getSession();
 
 if (session) {
   loginBox.remove();
+  await loadQuestions();
 }
 
 supabase.auth.onAuthStateChange((_event, session) => {
