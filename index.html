@@ -10,16 +10,18 @@
 
 
 <style>
+
 :root {
-  --bg: #f5f6f8;
+  --bg: #faf6f5;
   --white: #ffffff;
-  --navy: #293b52;
-  --blue: #526d8c;
-  --text: #303944;
-  --muted: #929ba6;
-  --line: #e7eaf0;
-  --soft: #edf1f6;
+  --navy: #765462;
+  --blue: #a77d8d;
+  --text: #51464b;
+  --muted: #a99ba0;
+  --line: #eee3e7;
+  --soft: #f8edf1;
 }
+
 * { box-sizing: border-box; }
 
 body {
@@ -61,35 +63,38 @@ header {
   letter-spacing: 1px;
 }
 
+
 .cafe-cover {
   margin-top: 22px;
-  min-height: 190px;
+  min-height: 210px;
   padding: 35px 42px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background: linear-gradient(120deg, #dce4ed, #edf0f3 65%, #e5e9ee);
-  border: 1px solid #e0e5eb;
+  background:
+    linear-gradient(120deg, rgba(255,255,255,0.35), transparent 60%),
+    linear-gradient(120deg, #f2dce4, #f8e9ed 65%, #eee0dc);
+  border: 1px solid #ead8df;
   border-radius: 10px;
 }
 
 .cover-label {
   font-size: 10px;
   letter-spacing: 2px;
-  color: #667991;
+  color: #77d8d;
   margin-bottom: 12px;
 }
 
 .cover-title {
   margin: 0;
-  color: #293b52;
+  color: #765462;
   font-size: clamp(25px, 5vw, 36px);
   letter-spacing: -1.5px;
 }
 
 .cover-description {
   margin: 12px 0 0;
-  color: #667487;
+  color: #987987;
   font-size: 13px;
 }
 
@@ -112,50 +117,54 @@ header {
   align-items: start;
 }
 
+
 .sidebar {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 18px 14px;
+  background: #fff;
+  border: 1px solid #eee3e7;
+  border-radius: 10px;
+  padding: 22px 18px;
+  height: fit-content;
 }
 
 .sidebar-title {
-  margin: 0 0 14px;
-  padding: 0 8px 13px;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eee3e7;
+  color: #765462;
+  font-size: 15px;
   font-weight: 700;
-  color: var(--navy);
 }
 
 .filters {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .filter {
   width: 100%;
-  text-align: left;
+  padding: 11px 13px;
   border: 0;
   border-radius: 6px;
   background: transparent;
-  padding: 11px 10px;
-  color: #626e7c;
-  font-size: 13px;
+  color: #766970;
+  text-align: left;
+  font-size: 14px;
   cursor: pointer;
-  transition: .15s;
+  transition: 0.2s;
 }
 
 .filter:hover {
-  background: #f4f6f9;
+  background: #faf2f5;
+  color: #765462;
 }
 
 .filter.active {
-  background: var(--soft);
-  color: var(--navy);
+  background: #f7e9ee;
+  color: #765462;
   font-weight: 700;
 }
+
 
 .board-main {
   min-width: 0;
@@ -1055,6 +1064,7 @@ document.getElementById('save-question').addEventListener('click', async () => {
 const loginBox = document.createElement('section');
 loginBox.id = 'login-box';
   
+
 loginBox.style.cssText = `
   position:fixed;
   inset:0;
@@ -1062,7 +1072,10 @@ loginBox.style.cssText = `
   display:flex;
   align-items:center;
   justify-content:center;
-  background:#faf6f4;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(239,211,220,0.65), transparent 45%),
+    radial-gradient(ellipse at 85% 80%, rgba(244,224,215,0.7), transparent 45%),
+    #faf6f4;
   padding:20px;
   box-sizing:border-box;
 `;
