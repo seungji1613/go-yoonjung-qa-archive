@@ -365,48 +365,134 @@ const SUPABASE_KEY = 'sb_publishable_3UjIqGgABpO2xwUV1-2Lqw_DT10X_2J';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
 const loginBox = document.createElement('section');
 loginBox.id = 'login-box';
+
+loginBox.style.cssText = `
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#faf6f4;
+  padding:20px;
+  box-sizing:border-box;
+`;
+
 loginBox.innerHTML = `
-  <div style="max-width:400px;margin:80px auto;padding:32px;background:#fffafa;border:1px solid #eadde2;border-radius:12px;text-align:center;">
-    <h2 style="font-family:Georgia,serif;color:#8d6574;">Q&A ARCHIVE</h2>
-    <p>로그인 후 아카이브를 이용할 수 있습니다.</p>
-    <input id="login-email" type="email" placeholder="이메일"
-      style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
-    <input id="login-password" type="password" placeholder="비밀번호"
-      style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
-    <button id="login-button"
-      style="width:100%;padding:13px;margin-top:12px;background:#bd91a2;color:white;border:0;border-radius:6px;">
-      로그인
-    </button>
-    <p id="login-message" style="font-size:13px;color:#a36f83;"></p>
+  <div style="width:100%;max-width:390px;padding:32px;background:#fff;border:1px solid #eadde2;border-radius:14px;text-align:center;box-sizing:border-box;">
+    <h2 style="font-family:Georgia,serif;color:#8d6574;letter-spacing:2px;">GO YOUNJUNG</h2>
+    <p style="font-family:Georgia,serif;color:#a88792;">Q&A ARCHIVE</p>
+
+    <div id="visitor-panel">
+      <p style="color:#806d73;font-size:14px;">방문자 비밀번호를 입력해 주세요.</p>
+      <input id="visitor-pin" type="password" inputmode="numeric"
+        maxlength="4" placeholder="4자리 PIN"
+        style="width:100%;padding:14px;margin:12px 0;box-sizing:border-box;text-align:center;letter-spacing:8px;font-size:20px;border:1px solid #eadde2;border-radius:6px;">
+      <button id="visitor-button"
+        style="width:100%;padding:14px;background:#bd91a2;color:white;border:0;border-radius:6px;">
+        입장하기
+      </button>
+      <p id="visitor-message" style="font-size:13px;color:#a36f83;"></p>
+      <button id="show-admin" style="margin-top:18px;background:none;border:0;color:#a88792;text-decoration:underline;">
+        관리자 로그인
+      </button>
+    </div>
+
+    <div id="admin-panel" style="display:none;">
+      <p style="color:#806d73;font-size:14px;">관리자 계정으로 로그인해 주세요.</p>
+      <input id="admin-email" type="email" placeholder="이메일"
+        style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+      <input id="admin-password" type="password" placeholder="비밀번호"
+        style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+      <button id="admin-button"
+        style="width:100%;padding:14px;margin-top:12px;background:#bd91a2;color:white;border:0;border-radius:6px;">
+        관리자 로그인
+      </button>
+      <p id="admin-message" style="font-size:13px;color:#a36f83;"></p>
+      <button id="show-visitor" style="margin-top:18px;background:none;border:0;color:#a88792;text-decoration:underline;">
+        방문자 화면으로 돌아가기
+      </button>
+    </div>
   </div>
 `;
 
 document.body.prepend(loginBox);
 
-document.getElementById('login-button').addEventListener('click', async () => {
-  const email = document.getElementById('login-email').value.trim();
-  const password = document.getElementById('login-password').value;
+document.getElementById('show-admin').addEventListener('click', () => {
+  document.getElementById('visitor-panel').style.display = 'none';
+  document.getElementById('admin-panel').style.display = 'block';
+});
 
-  const { error } = await supabase.auth.signInWithPassword({
+document.getElementById('show-visitor').addEventListener('click', () => {
+  document.getElementById('admin-panel').style.display = 'none';
+  document.getElementById('visitor-panel').style.display = 'block';
+});
+
+document.getElementById('visitor-button').addEventListener('click', async () => {
+  const pin = document.getElementById('visitor-pin').value.trim();
+  const message = document.getElementById('visitor-message');
+
+  message.textContent = '확인 중...';
+
+  const { data, error } = await supabase.functions.invoke('swift-prcesor', {
+    body: { pin }
+  });
+
+  if (error || !data?.session) {
+    message.textContent = data?.error || '인증에 실패했습니다. 다시 확인해 주세요.';
+    return;
+  }
+
+  const { error: sessionError } = await supabase.auth.setSession(data.session);
+
+  if (sessionError) {
+    message.textContent = '로그인 처리에 실패했습니다.';
+  }
+});
+
+document.getElementById('admin-button').addEventListener('click', async () => {
+  const email = document.getElementById('admin-email').value.trim();
+  const password = document.getElementById('admin-password').value;
+  const message = document.getElementById('admin-message');
+
+  message.textContent = '로그인 중...';
+
+  const { data, error } = await supabase.auth.signInWithPassword({
     email,
     password
   });
 
-  document.getElementById('login-message').textContent =
-    error ? '로그인 정보를 확인해 주세요.' : '로그인 성공!';
+  if (error) {
+    message.textContent = '로그인 정보를 확인해 주세요.';
+    return;
+  }
+
+  if (data.user?.app_metadata?.role !== 'admin') {
+    await supabase.auth.signOut();
+    message.textContent = '관리자 권한이 없는 계정입니다.';
+    return;
+  }
+  
+  loginBox.remove();
 });
 
 const { data: { session } } = await supabase.auth.getSession();
 
 if (session) {
-  loginBox.style.display = 'none';
+  loginBox.remove();
 }
 
 supabase.auth.onAuthStateChange((_event, session) => {
-  loginBox.style.display = session ? 'none' : 'block';
+  if (session) {
+    loginBox.remove();
+  }
 });
+
 </script>
 
 </body>
