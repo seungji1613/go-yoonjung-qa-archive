@@ -8,254 +8,482 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 
+
 <style>
 :root {
-  --bg: #fbf5f7;
-  --white: #fffdfd;
-  --pink: #ead3dd;
-  --deep: #a8758d;
-  --text: #574650;
-  --muted: #a3949b;
-  --line: #eee3e8;
+  --bg: #f5f6f8;
+  --white: #ffffff;
+  --navy: #293b52;
+  --blue: #526d8c;
+  --text: #303944;
+  --muted: #929ba6;
+  --line: #e7eaf0;
+  --soft: #edf1f6;
 }
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Noto Serif KR', serif;
+  font-family: Arial, 'Noto Sans KR', sans-serif;
 }
+
+button, input, textarea, select {
+  font: inherit;
+}
+
 .page {
-  max-width: 900px;
-  width: calc(100% - 36px);
+  max-width: 1180px;
+  width: calc(100% - 40px);
   margin: auto;
 }
+
 header {
-  height: 75px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--line);
-}
-.logo {
-  font: 20px 'DM Serif Display', serif;
-  letter-spacing: 2px;
-  color: var(--text);
-}
-.header-note {
-  font: 9px Arial, sans-serif;
-  letter-spacing: 2px;
-  color: var(--muted);
-}
-.hero {
-  text-align: center;
-  padding: 85px 0 60px;
-}
-.eyebrow {
-  color: var(--deep);
-  font: 10px Arial, sans-serif;
-  letter-spacing: 4px;
-}
-h1 {
-  font: clamp(38px, 7vw, 65px)/1.15 'DM Serif Display', serif;
-  font-weight: 400;
-  letter-spacing: 1px;
-  margin: 20px 0;
-}
-.subtitle {
-  font-size: 12px;
-  color: var(--muted);
-}
-.ornament {
-  margin: 30px auto;
-  color: var(--deep);
-}
-.search {
-  max-width: 570px;
-  margin: 35px auto;
-}
-.search input {
-  width: 100%;
-  padding: 17px 20px;
-  border: 1px solid var(--pink);
   background: var(--white);
-  outline: none;
-  font-family: inherit;
-  font-size: 12px;
 }
-.search input:focus {
-  border-color: var(--deep);
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--navy);
 }
-.stats {
-  display: flex;
-  justify-content: center;
-  gap: 55px;
-}
-.stat strong {
-  display: block;
-  font: 24px 'DM Serif Display', serif;
-  color: var(--deep);
-}
-.stat span {
-  font: 9px Arial, sans-serif;
-  letter-spacing: 2px;
+
+.header-note {
   color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
 }
-main { padding-bottom: 90px; }
-.section-head {
+
+.cafe-cover {
+  margin-top: 22px;
+  min-height: 190px;
+  padding: 35px 42px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(120deg, #dce4ed, #edf0f3 65%, #e5e9ee);
+  border: 1px solid #e0e5eb;
+  border-radius: 10px;
+}
+
+.cover-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #667991;
+  margin-bottom: 12px;
+}
+
+.cover-title {
+  margin: 0;
+  color: #293b52;
+  font-size: clamp(25px, 5vw, 36px);
+  letter-spacing: -1.5px;
+}
+
+.cover-description {
+  margin: 12px 0 0;
+  color: #667487;
+  font-size: 13px;
+}
+
+.cafe-info {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  padding: 16px 4px;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 15px;
-}
-.section-head h2 {
-  font: 22px 'DM Serif Display', serif;
-  font-weight: 400;
-}
-.section-head span {
-  font: 9px Arial, sans-serif;
-  letter-spacing: 1px;
   color: var(--muted);
+  font-size: 12px;
 }
+
+.workspace {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 24px;
+  padding: 26px 0 75px;
+  align-items: start;
+}
+
+.sidebar {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 18px 14px;
+}
+
+.sidebar-title {
+  margin: 0 0 14px;
+  padding: 0 8px 13px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
 .filters {
   display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  padding: 22px 0;
+  flex-direction: column;
+  gap: 4px;
 }
+
 .filter {
-  border: 1px solid var(--pink);
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-radius: 6px;
   background: transparent;
-  padding: 8px 15px;
-  color: var(--deep);
-  font: 10px Arial, sans-serif;
+  padding: 11px 10px;
+  color: #626e7c;
+  font-size: 13px;
   cursor: pointer;
+  transition: .15s;
 }
+
+.filter:hover {
+  background: #f4f6f9;
+}
+
 .filter.active {
-  background: var(--pink);
-  color: var(--text);
+  background: var(--soft);
+  color: var(--navy);
+  font-weight: 700;
 }
+
+.board-main {
+  min-width: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 24px;
+}
+
+.board-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  color: var(--navy);
+}
+
+.section-head span {
+  display: block;
+  margin-top: 7px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.search {
+  width: min(100%, 300px);
+}
+
+.search input {
+  width: 100%;
+  height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  outline: none;
+  background: #fafbfc;
+  font-size: 12px;
+}
+
+.search input:focus {
+  border-color: #9aaabd;
+  background: white;
+}
+
+.board-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 2px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.board-count strong {
+  color: var(--navy);
+  font-size: 13px;
+}
+
 .qa {
   display: grid;
-  grid-template-columns: 95px 1fr 20px;
-  gap: 15px;
-  padding: 24px 8px;
+  grid-template-columns: 95px minmax(0, 1fr) 18px;
+  gap: 14px;
+  align-items: start;
+  padding: 21px 8px;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
 }
-.qa:hover { background: #fffafb; }
+
+.qa:hover {
+  background: #fafbfd;
+}
+
 .date {
-  font: 10px Arial, sans-serif;
+  padding-top: 2px;
   color: var(--muted);
+  font-size: 11px;
 }
+
 .category {
-  display: block;
-  color: var(--deep);
-  font: 9px Arial, sans-serif;
-  letter-spacing: 2px;
-  margin-bottom: 7px;
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .5px;
 }
+
 .question {
   margin: 0;
+  color: #343d48;
   font-size: 14px;
-  font-weight: 500;
+  line-height: 1.7;
+  font-weight: 600;
 }
+
 .answer {
   display: none;
-  margin-top: 15px;
-  font-size: 12px;
-  line-height: 2;
-  color: #897982;
+  margin: 13px 0 0;
+  padding: 15px;
+  border-radius: 6px;
+  background: #f6f8fa;
+  color: #65717e;
+  font-size: 13px;
+  line-height: 1.9;
   white-space: pre-line;
 }
-.qa.open .answer { display: block; }
+
+.qa.open .answer {
+  display: block;
+}
+
 .arrow {
-  color: var(--deep);
+  color: #9aa5b1;
   transition: transform .2s;
 }
-.qa.open .arrow { transform: rotate(90deg); }
+
+.qa.open .arrow {
+  transform: rotate(90deg);
+}
+
 .empty {
   display: none;
-  padding: 45px;
+  padding: 55px 15px;
   text-align: center;
   color: var(--muted);
+  font-size: 13px;
+}
+
+#admin-panel {
+  margin: 18px 0;
+  text-align: right;
+}
+
+#admin-panel button,
+#add-form button,
+#edit-form button,
+.qa button {
+  border: 1px solid #dce2e9;
+  border-radius: 5px;
+  padding: 9px 13px;
+  background: #f5f7f9;
+  color: #40546c;
+  cursor: pointer;
   font-size: 12px;
 }
-footer {
-  text-align: center;
-  padding: 30px 0 45px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font: 9px Arial, sans-serif;
-  letter-spacing: 2px;
+
+#admin-panel button:last-child {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
 }
-@media(max-width:600px) {
-  .hero { padding: 65px 0 45px; }
-  .stats { gap: 25px; }
-  .qa { grid-template-columns: 70px 1fr 15px; gap: 9px; }
-  .question { font-size: 13px; }
+
+#add-form, #edit-form {
+  background: #fafbfd !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 8px !important;
+  padding: 22px !important;
+  color: var(--text);
+}
+
+#add-form input, #add-form textarea, #add-form select,
+#edit-form input, #edit-form textarea, #edit-form select {
+  width: 100%;
+  padding: 11px;
+  margin: 8px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: white;
+}
+
+footer {
+  padding: 25px 0 35px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+@media(max-width:700px) {
+  .page {
+    width: calc(100% - 24px);
+  }
+
+  .cafe-cover {
+    min-height: 155px;
+    padding: 25px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 16px;
+  }
+
+  .sidebar {
+    padding: 12px;
+  }
+
+  .sidebar-title {
+    margin-bottom: 8px;
+    padding-bottom: 9px;
+  }
+
+  .filters {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .filter {
+    width: auto;
+    padding: 9px 12px;
+  }
+
+  .board-main {
+    padding: 16px 13px;
+  }
+
+  .board-top {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search {
+    width: 100%;
+  }
+
+  .qa {
+    grid-template-columns: 65px minmax(0, 1fr) 14px;
+    gap: 8px;
+    padding: 18px 3px;
+  }
+
+  .question {
+    font-size: 13px;
+  }
+
+  .date {
+    font-size: 10px;
+  }
+
+  .cafe-info {
+    font-size: 10px;
+  }
 }
 </style>
+
 </head>
+
 
 <body>
 <div class="page">
 
-<header>
-  <div class="logo">GO YOUNJUNG</div>
-  <div class="header-note">A PERSONAL Q&A ARCHIVE</div>
-</header>
+  <header>
+    <div class="logo">GO YOUNJUNG</div>
+    <div class="header-note">OFFICIAL Q&A ARCHIVE</div>
+  </header>
 
-<section class="hero">
-  <div class="eyebrow">A LITTLE ARCHIVE OF</div>
-  <h1>GO YOUNJUNG<br>Q&A ARCHIVE</h1>
-  <p class="subtitle">고윤정의 질문과 답변을 모아두는 작은 기록</p>
-  <div class="ornament">✳</div>
+  <section class="cafe-cover">
+    <div class="cover-label">WELCOME TO OUR ARCHIVE</div>
+    <h1 class="cover-title">GO YOUNJUNG ARCHIVE</h1>
+    <p class="cover-description">
+      고윤정의 질문과 답변을 모아두는 공간입니다.
+    </p>
+  </section>
 
-  <div class="search">
-    <input id="search" type="search"
-      placeholder="질문이나 답변을 검색해 보세요.">
+  <div class="cafe-info">
+    <span>GO YOUNJUNG FAN ARCHIVE</span>
+    <span>Q&A COLLECTION</span>
   </div>
 
-  <div class="stats">
-    <div class="stat">
-      <strong id="count">06</strong>
-      <span>ARCHIVED Q&A</span>
-    </div>
-    <div class="stat">
-      <strong>2026</strong>
-      <span>COLLECTED YEAR</span>
-    </div>
-    <div class="stat">
-      <strong>♡</strong>
-      <span>WITH LOVE</span>
-    </div>
-  </div>
-</section>
+  <main class="workspace">
 
-<main>
-  <div class="section-head">
-    <h2>Q&A COLLECTION</h2>
-    <span>BROWSE THE ARCHIVE</span>
-  </div>
+    <aside class="sidebar">
+      <h3 class="sidebar-title">게시판 메뉴</h3>
 
-  <div class="filters">
-    <button class="filter active" data-filter="ALL">ALL</button>
-    <button class="filter" data-filter="INTERVIEW">INTERVIEW</button>
-    <button class="filter" data-filter="LIVE">LIVE</button>
-    <button class="filter" data-filter="MAGAZINE">MAGAZINE</button>
-    <button class="filter" data-filter="ETC">ETC.</button>
-  </div>
+      <div class="filters">
+        <button class="filter active" data-filter="ALL">전체 글</button>
+        <button class="filter" data-filter="INTERVIEW">인터뷰</button>
+        <button class="filter" data-filter="LIVE">라이브</button>
+        <button class="filter" data-filter="MAGAZINE">매거진</button>
+        <button class="filter" data-filter="ETC">기타</button>
+      </div>
+    </aside>
 
-  <div id="list"> </div>
+    <section class="board-main">
 
-  <div class="empty" id="empty">검색 결과가 없습니다.</div>
-</main>
+      <div class="board-top">
+        <div class="section-head">
+          <h2>전체 게시글</h2>
+          <span>GO YOUNJUNG Q&A BOARD</span>
+        </div>
 
-<footer>MADE WITH LOVE FOR GO YOUNJUNG ♡</footer>
+        <div class="search">
+          <input id="search" type="search"
+            placeholder="질문이나 답변을 검색해 보세요.">
+        </div>
+      </div>
+
+      <div class="board-count">
+        <span>등록된 게시글</span>
+        <strong><span id="count">00</span> POSTS</strong>
+      </div>
+
+      <div id="list"></div>
+
+      <div class="empty" id="empty">
+        검색 결과가 없습니다.
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    GO YOUNJUNG Q&A ARCHIVE
+  </footer>
+
 </div>
-
+  
 <script>
 const search = document.getElementById('search');
 const buttons = [...document.querySelectorAll('.filter')];
@@ -859,7 +1087,7 @@ loginBox.innerHTML = `
       </button>
     </div>
 
-    <div id="admin-panel" style="display:none;">
+   <div id="admin-login-panel" style="display:none;">
       <p style="color:#806d73;font-size:14px;">관리자 계정으로 로그인해 주세요.</p>
       <input id="admin-email" type="email" placeholder="이메일"
         style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
@@ -881,7 +1109,7 @@ document.body.prepend(loginBox);
 
 document.getElementById('show-admin').addEventListener('click', () => {
   document.getElementById('visitor-panel').style.display = 'none';
-  document.getElementById('admin-panel').style.display = 'block';
+document.getElementById('admin-login-panel').style.display = 'block';
 });
 
 document.getElementById('show-visitor').addEventListener('click', () => {
