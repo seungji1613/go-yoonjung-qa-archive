@@ -365,7 +365,48 @@ const SUPABASE_KEY = 'sb_publishable_3UjIqGgABpO2xwUV1-2Lqw_DT10X_2J';
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-console.log('Supabase 연결 준비 완료');
+const loginBox = document.createElement('section');
+loginBox.id = 'login-box';
+loginBox.innerHTML = `
+  <div style="max-width:400px;margin:80px auto;padding:32px;background:#fffafa;border:1px solid #eadde2;border-radius:12px;text-align:center;">
+    <h2 style="font-family:Georgia,serif;color:#8d6574;">Q&A ARCHIVE</h2>
+    <p>로그인 후 아카이브를 이용할 수 있습니다.</p>
+    <input id="login-email" type="email" placeholder="이메일"
+      style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+    <input id="login-password" type="password" placeholder="비밀번호"
+      style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+    <button id="login-button"
+      style="width:100%;padding:13px;margin-top:12px;background:#bd91a2;color:white;border:0;border-radius:6px;">
+      로그인
+    </button>
+    <p id="login-message" style="font-size:13px;color:#a36f83;"></p>
+  </div>
+`;
+
+document.body.prepend(loginBox);
+
+document.getElementById('login-button').addEventListener('click', async () => {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  document.getElementById('login-message').textContent =
+    error ? '로그인 정보를 확인해 주세요.' : '로그인 성공!';
+});
+
+const { data: { session } } = await supabase.auth.getSession();
+
+if (session) {
+  loginBox.style.display = 'none';
+}
+
+supabase.auth.onAuthStateChange((_event, session) => {
+  loginBox.style.display = session ? 'none' : 'block';
+});
 </script>
 
 </body>
