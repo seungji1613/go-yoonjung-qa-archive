@@ -128,38 +128,38 @@ header {
 }
 
 
+
 .sidebar {
   background: #fff;
-  border: 1px solid #e5e5e5;
+  border: 1px solid #dedede;
   border-radius: 2px;
-  padding: 0 0 14px;
+  padding: 0 0 12px;
   min-width: 0;
 }
 
-
-
 .sidebar-title {
-  margin: 0 0 12px;
-  padding: 13px 14px;
-  border-bottom: 1px solid #ddd;
+  margin: 0;
+  padding: 15px 16px;
+  border-bottom: 1px solid #e5e5e5;
   color: #333;
   font-size: 14px;
   font-weight: 700;
+  background: #fafafa;
 }
-
 
 .filters {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 0;
+  padding-top: 7px;
 }
-
 
 .filter {
   display: block;
   width: 100%;
-  padding: 11px 14px;
+  padding: 11px 16px;
   border: 0;
+  border-left: 3px solid transparent;
   border-radius: 0;
   background: transparent;
   color: #555;
@@ -169,25 +169,22 @@ header {
   transition: background 0.15s, color 0.15s;
 }
 
-
 .filter:hover {
   background: #f7f7f7;
-  color: #e34b4b;
+  color: #d93636;
 }
 
 .filter.active {
-  background: #fdf0f0;
+  background: #fff4f4;
   color: #d93636;
   font-weight: 700;
   border-left: 3px solid #e34b4b;
 }
 
-
-
 .board-main {
   min-width: 0;
   background: #fff;
-  border: 1px solid #e5e5e5;
+  border: 1px solid #dedede;
   border-radius: 2px;
   padding: 22px 24px;
 }
@@ -419,14 +416,15 @@ footer {
   letter-spacing: 1.5px;
 }
 
+
 .list-head {
   display: grid;
   grid-template-columns: 65px 100px minmax(0, 1fr) 100px;
   align-items: center;
   padding: 13px 16px;
-  background: #f7f7f7;
-  border-top: 1px solid #444;
-  border-bottom: 1px solid #ddd;
+  background: #fafafa;
+  border-top: 2px solid #555;
+  border-bottom: 1px solid #dcdcdc;
   color: #555;
   font-size: 12px;
   font-weight: 700;
@@ -438,8 +436,8 @@ footer {
   grid-template-columns: 65px 100px minmax(0, 1fr) 100px;
   align-items: center;
   gap: 0;
-  padding: 17px 16px;
-  border-bottom: 1px solid #eee;
+  padding: 16px;
+  border-bottom: 1px solid #ededed;
   background: #fff;
   cursor: pointer;
   transition: background 0.15s;
@@ -449,12 +447,20 @@ footer {
   background: #fafafa;
 }
 
+.qa .post-number {
+  grid-column: 1;
+  grid-row: 1;
+  color: #999;
+  font-size: 12px;
+  text-align: center;
+}
+
 .qa .date {
   grid-column: 4;
   grid-row: 1;
   padding: 0;
-  color: #888;
-  font-size: 12px;
+  color: #999;
+  font-size: 11px;
   text-align: center;
 }
 
@@ -463,13 +469,14 @@ footer {
   grid-row: 1;
   justify-self: center;
   margin: 0;
-  padding: 4px 8px;
-  border: 1px solid #e5e5e5;
+  padding: 4px 9px;
+  border: 1px solid #e8e8e8;
   border-radius: 2px;
-  background: #fff;
+  background: #fafafa;
   color: #777;
   font-size: 11px;
   font-weight: 400;
+  white-space: nowrap;
 }
 
 .qa > div {
@@ -483,13 +490,15 @@ footer {
   color: #333;
   font-size: 13px;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.7;
+  word-break: break-word;
 }
 
 .qa .answer {
   margin-top: 14px;
-  padding: 16px;
-  border: 1px solid #eee;
+  padding: 17px;
+  border: 1px solid #e8e8e8;
+  border-left: 3px solid #e34b4b;
   border-radius: 2px;
   background: #fafafa;
   color: #555;
@@ -549,72 +558,124 @@ footer {
   font-weight: 600;
 }
 
+
 @media(max-width:700px) {
   .page {
     width: calc(100% - 24px);
   }
 
   .cafe-cover {
-    min-height: 155px;
-    padding: 25px;
+    min-height: 145px;
+    padding: 22px;
   }
 
   .workspace {
     grid-template-columns: 1fr;
-    gap: 14px;
-    padding-top: 16px;
+    gap: 12px;
+    padding-top: 14px;
   }
 
   .sidebar {
-    padding: 12px;
+    padding: 0 0 8px;
   }
 
   .sidebar-title {
-    margin-bottom: 8px;
-    padding-bottom: 9px;
+    margin: 0;
+    padding: 12px 14px;
   }
 
   .filters {
     flex-direction: row;
     flex-wrap: wrap;
+    gap: 0;
+    padding: 6px;
   }
 
   .filter {
     width: auto;
-    padding: 9px 12px;
+    padding: 9px 11px;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    font-size: 12px;
+  }
+
+  .filter.active {
+    border-left: 0;
+    border-bottom: 2px solid #e34b4b;
   }
 
   .board-main {
-    padding: 16px 13px;
+    padding: 14px 11px;
   }
 
   .board-top {
     align-items: stretch;
     flex-direction: column;
+    gap: 12px;
   }
 
   .search {
     width: 100%;
   }
 
+  .list-head {
+    grid-template-columns: 38px 62px minmax(0, 1fr) 0;
+    padding: 11px 5px;
+    font-size: 11px;
+  }
+
+  .list-head > :last-child {
+    display: none;
+  }
+
   .qa {
-    grid-template-columns: 65px minmax(0, 1fr) 14px;
-    gap: 8px;
-    padding: 18px 3px;
+    grid-template-columns: 38px 62px minmax(0, 1fr);
+    gap: 0;
+    padding: 14px 5px;
   }
 
-  .question {
-    font-size: 13px;
-  }
-
-  .date {
+  .qa .post-number {
+    grid-column: 1;
+    grid-row: 1;
     font-size: 10px;
+  }
+
+  .qa .category {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 3px 5px;
+    font-size: 10px;
+  }
+
+  .qa > div {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .qa .question {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .qa .date {
+    grid-column: 3;
+    grid-row: 2;
+    margin-top: 5px;
+    font-size: 10px;
+    text-align: left;
+  }
+
+  .qa .answer {
+    padding: 13px;
+    font-size: 12px;
+    line-height: 1.8;
   }
 
   .cafe-info {
     font-size: 10px;
   }
 }
+
 </style>
 
 </head>
