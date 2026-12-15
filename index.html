@@ -1,63 +1,360 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GO YOONJUNG · Q&A ARCHIVE</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GO YOUNJUNG | Q&A ARCHIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-:root{--paper:#fffafd;--pink:#f8e7ef;--pink2:#f1cbdc;--rose:#b86f90;--deep:#75465b;--ink:#493843;--muted:#967f8a;--line:#f0dce5}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--rose);color:white;font-weight:650}button.secondary{background:#f7edf2;color:var(--deep);border:1px solid var(--line)}button.danger{background:#9c5968}
-.wrap{max-width:1050px;margin:auto;padding:24px}.hero{background:linear-gradient(135deg,#fceef4,#f7dce8);border:1px solid #f2d5e2;border-radius:25px;padding:28px;position:relative;overflow:hidden}.eyebrow{letter-spacing:.16em;font-size:11px;color:#a56c85;font-weight:800}.hero h1{font-family:Georgia,serif;font-size:clamp(29px,5vw,48px);line-height:1.05;margin:14px 0 8px;color:var(--deep)}.hero p{color:#946b7e;margin:0}.flower{position:absolute;right:26px;top:10px;font-size:76px;opacity:.25}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.toolbar input{flex:1;min-width:190px}.field,input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:white;color:var(--ink);outline-color:var(--pink2)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filters select{width:auto;min-width:130px}.stats{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;margin:15px 2px}.count{font-family:Georgia,serif;font-size:28px;color:var(--rose);font-weight:bold}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:13px}.qa{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 5px 20px #9f6b8010}.meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px}.tag{background:#fbecf3;color:#a65f80;padding:5px 9px;border-radius:99px;font-size:11px}.qa h3{font-size:15px;line-height:1.55;margin:15px 0 8px}.answer{font-size:14px;line-height:1.7;white-space:pre-wrap;color:#705b66}.source{font-size:11px;color:#a18b95;margin-top:12px;overflow-wrap:anywhere}.actions{display:flex;gap:7px;margin-top:13px}.actions button{font-size:12px;padding:7px 10px}.empty{text-align:center;padding:55px 15px;color:var(--muted);border:1px dashed var(--pink2);border-radius:18px;background:#fff}
-footer{text-align:center;color:#b39aa6;font-size:11px;padding:35px 0 15px}.modal{position:fixed;inset:0;background:#39212d66;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.dialog{background:var(--paper);border-radius:20px;padding:22px;width:min(600px,100%);max-height:90vh;overflow:auto}.dialog h2{margin-top:0;color:var(--deep)}.formgrid{display:grid;gap:11px}.formgrid label{font-size:12px;color:var(--muted);display:grid;gap:6px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none!important}.gate{min-height:100vh;display:grid;place-items:center;padding:20px}.gatebox{max-width:410px;width:100%;background:white;border:1px solid var(--line);border-radius:24px;padding:30px;text-align:center;box-shadow:0 15px 55px #9f6b8015}.gatebox h1{font-family:Georgia,serif;color:var(--deep);font-size:30px}.gatebox p{color:var(--muted);font-size:13px;line-height:1.6}.gatebox input{margin:8px 0}.notice{font-size:11px;color:#a17d8e;line-height:1.5;margin-top:10px}.gatebox .switch{margin-top:16px;font-size:12px;color:var(--rose);background:none;padding:4px}.topline{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}.topline button{font-size:12px}
-@media(max-width:600px){.wrap{padding:15px}.hero{padding:22px}.flower{font-size:52px;right:15px}.toolbar button{flex:1}.filters select{flex:1}}
+:root {
+  --bg: #fbf5f7;
+  --white: #fffdfd;
+  --pink: #ead3dd;
+  --deep: #a8758d;
+  --text: #574650;
+  --muted: #a3949b;
+  --line: #eee3e8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Serif KR', serif;
+}
+.page {
+  max-width: 900px;
+  width: calc(100% - 36px);
+  margin: auto;
+}
+header {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.logo {
+  font: 20px 'DM Serif Display', serif;
+  letter-spacing: 2px;
+  color: var(--text);
+}
+.header-note {
+  font: 9px Arial, sans-serif;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+.hero {
+  text-align: center;
+  padding: 85px 0 60px;
+}
+.eyebrow {
+  color: var(--deep);
+  font: 10px Arial, sans-serif;
+  letter-spacing: 4px;
+}
+h1 {
+  font: clamp(38px, 7vw, 65px)/1.15 'DM Serif Display', serif;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin: 20px 0;
+}
+.subtitle {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ornament {
+  margin: 30px auto;
+  color: var(--deep);
+}
+.search {
+  max-width: 570px;
+  margin: 35px auto;
+}
+.search input {
+  width: 100%;
+  padding: 17px 20px;
+  border: 1px solid var(--pink);
+  background: var(--white);
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+}
+.search input:focus {
+  border-color: var(--deep);
+}
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 55px;
+}
+.stat strong {
+  display: block;
+  font: 24px 'DM Serif Display', serif;
+  color: var(--deep);
+}
+.stat span {
+  font: 9px Arial, sans-serif;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+main { padding-bottom: 90px; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+}
+.section-head h2 {
+  font: 22px 'DM Serif Display', serif;
+  font-weight: 400;
+}
+.section-head span {
+  font: 9px Arial, sans-serif;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 22px 0;
+}
+.filter {
+  border: 1px solid var(--pink);
+  background: transparent;
+  padding: 8px 15px;
+  color: var(--deep);
+  font: 10px Arial, sans-serif;
+  cursor: pointer;
+}
+.filter.active {
+  background: var(--pink);
+  color: var(--text);
+}
+.qa {
+  display: grid;
+  grid-template-columns: 95px 1fr 20px;
+  gap: 15px;
+  padding: 24px 8px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.qa:hover { background: #fffafb; }
+.date {
+  font: 10px Arial, sans-serif;
+  color: var(--muted);
+}
+.category {
+  display: block;
+  color: var(--deep);
+  font: 9px Arial, sans-serif;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+.question {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.answer {
+  display: none;
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 2;
+  color: #897982;
+  white-space: pre-line;
+}
+.qa.open .answer { display: block; }
+.arrow {
+  color: var(--deep);
+  transition: transform .2s;
+}
+.qa.open .arrow { transform: rotate(90deg); }
+.empty {
+  display: none;
+  padding: 45px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+footer {
+  text-align: center;
+  padding: 30px 0 45px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 9px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+@media(max-width:600px) {
+  .hero { padding: 65px 0 45px; }
+  .stats { gap: 25px; }
+  .qa { grid-template-columns: 70px 1fr 15px; gap: 9px; }
+  .question { font-size: 13px; }
+}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
-<section id="gate" class="gate"><div class="gatebox">
- <div class="eyebrow">A LITTLE ARCHIVE OF YOONJUNG</div><h1>GO YOONJUNG ♡</h1><p>소중한 질문과 답변을 모아두는 작은 공간</p>
- <div id="readerBox"><input id="readerPass" type="password" placeholder="아카이브 열람 비밀번호" autocomplete="current-password"><button style="width:100%" onclick="readerLogin()">입장하기</button></div>
- <div id="adminBox" class="hidden"><input id="adminEmail" type="email" placeholder="관리자 이메일"><input id="adminPass" type="password" placeholder="관리자 비밀번호"><button style="width:100%" onclick="adminLogin()">관리자 로그인</button></div>
- <button class="switch" id="switchBtn" onclick="toggleLogin()">관리자 로그인</button><div id="gateError" class="notice"></div>
-</div></section>
-<main id="app" class="hidden"><div class="wrap">
- <div class="topline"><span id="roleLabel" class="notice"></span><button class="secondary" onclick="logout()">로그아웃</button></div>
- <header class="hero"><div class="flower">♡</div><div class="eyebrow">GO YOONJUNG · FAN ARCHIVE</div><h1>A little archive<br>of Yoonjung.</h1><p>고윤정의 질문과 답변을 소중하게 기록합니다.</p></header>
- <div class="toolbar"><input id="search" placeholder="질문이나 답변 검색하기" oninput="render()"><button id="addBtn" onclick="openForm()" class="hidden">＋ 무물 등록</button><button id="importBtn" class="secondary hidden" onclick="document.getElementById('csv').click()">CSV 가져오기</button><input id="csv" type="file" accept=".csv,text/csv" class="hidden" onchange="importCSV(event)"><button id="exportBtn" class="secondary hidden" onclick="exportCSV()">내보내기</button></div>
- <div class="filters"><select id="category" onchange="render()"><option value="">모든 카테고리</option><option>일상</option><option>음식</option><option>취미</option><option>작품</option><option>팬들에게</option><option>기타</option></select><select id="sort" onchange="render()"><option value="new">최신순</option><option value="old">오래된순</option></select></div>
- <div class="stats"><span>ARCHIVE COLLECTION</span><span>총 <b id="total" class="count">0</b>개의 기록</span></div><section id="cards" class="cards"></section>
- <footer>GO YOONJUNG Q&A ARCHIVE · Made with love ♡</footer>
-</div></main>
-<div id="modal" class="modal" onclick="if(event.target===this)closeForm()"><div class="dialog"><h2 id="formTitle">새 무물 기록</h2><div class="formgrid">
-<label>질문<input id="q" placeholder="질문 내용을 입력해 주세요"></label><label>답변<textarea id="a" rows="5" placeholder="고윤정의 답변을 입력해 주세요"></textarea></label>
-<div class="row"><label>날짜<input id="date" type="date"></label><label>카테고리<select id="cat"><option>일상</option><option>음식</option><option>취미</option><option>작품</option><option>팬들에게</option><option>기타</option></select></label></div>
-<label>원본 출처 (선택)<input id="source" placeholder="팬카페 게시글 링크 또는 게시글명"></label><div class="row"><button onclick="saveEntry()">저장하기</button><button class="secondary" onclick="closeForm()">취소</button></div>
-</div></div></div>
+<div class="page">
+
+<header>
+  <div class="logo">GO YOUNJUNG</div>
+  <div class="header-note">A PERSONAL Q&A ARCHIVE</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">A LITTLE ARCHIVE OF</div>
+  <h1>GO YOUNJUNG<br>Q&A ARCHIVE</h1>
+  <p class="subtitle">고윤정의 질문과 답변을 모아두는 작은 기록</p>
+  <div class="ornament">✳</div>
+
+  <div class="search">
+    <input id="search" type="search"
+      placeholder="질문이나 답변을 검색해 보세요.">
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="count">06</strong>
+      <span>ARCHIVED Q&A</span>
+    </div>
+    <div class="stat">
+      <strong>2026</strong>
+      <span>COLLECTED YEAR</span>
+    </div>
+    <div class="stat">
+      <strong>♡</strong>
+      <span>WITH LOVE</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="section-head">
+    <h2>Q&A COLLECTION</h2>
+    <span>BROWSE THE ARCHIVE</span>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" data-filter="ALL">ALL</button>
+    <button class="filter" data-filter="INTERVIEW">INTERVIEW</button>
+    <button class="filter" data-filter="LIVE">LIVE</button>
+    <button class="filter" data-filter="MAGAZINE">MAGAZINE</button>
+    <button class="filter" data-filter="ETC">ETC.</button>
+  </div>
+
+  <div id="list">
+    <article class="qa" data-category="INTERVIEW">
+      <time class="date">2026.12.15</time>
+      <div>
+        <span class="category">INTERVIEW</span>
+        <p class="question">가장 좋아하는 계절은?</p>
+        <p class="answer">디자인 확인용 임시 답변입니다.</p>
+      </div>
+      <span class="arrow">›</span>
+    </article>
+
+    <article class="qa" data-category="LIVE">
+      <time class="date">2026.12.14</time>
+      <div>
+        <span class="category">LIVE</span>
+        <p class="question">요즘 즐겨 듣는 노래는?</p>
+        <p class="answer">디자인 확인용 임시 답변입니다.</p>
+      </div>
+      <span class="arrow">›</span>
+    </article>
+
+    <article class="qa" data-category="MAGAZINE">
+      <time class="date">2026.11.28</time>
+      <div>
+        <span class="category">MAGAZINE</span>
+        <p class="question">최근 새롭게 빠진 취미가 있나요?</p>
+        <p class="answer">디자인 확인용 임시 답변입니다.</p>
+      </div>
+      <span class="arrow">›</span>
+    </article>
+
+    <article class="qa" data-category="INTERVIEW">
+      <time class="date">2026.11.20</time>
+      <div>
+        <span class="category">INTERVIEW</span>
+        <p class="question">촬영이 없는 날에는 주로 무엇을 하나요?</p>
+        <p class="answer">디자인 확인용 임시 답변입니다.</p>
+      </div>
+      <span class="arrow">›</span>
+    </article>
+
+    <article class="qa" data-category="ETC">
+      <time class="date">2026.10.09</time>
+      <div>
+        <span class="category">ETC.</span>
+        <p class="question">팬들에게 추천하고 싶은 것이 있다면?</p>
+        <p class="answer">디자인 확인용 임시 답변입니다.</p>
+      </div>
+      <span class="arrow">›</span>
+    </article>
+
+    <article class="qa" data-category="LIVE">
+      <time class="date">2026.09.30</time>
+      <div>
+        <span class="category">LIVE</span>
+        <p class="question">요즘 가장 행복했던 순간은?</p>
+        <p class="answer">디자인 확인용 임시 답변입니다.</p>
+      </div>
+      <span class="arrow">›</span>
+    </article>
+  </div>
+
+  <div class="empty" id="empty">검색 결과가 없습니다.</div>
+</main>
+
+<footer>MADE WITH LOVE FOR GO YOUNJUNG ♡</footer>
+</div>
+
 <script>
-const SUPABASE_URL="YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
-const READER_EMAIL="reader@example.com"; // Supabase Auth에 생성할 읽기 전용 공용 계정
-let sb=null, currentUser=null, isAdmin=false, entries=[], editing=null, adminMode=false;
-function init(){if(SUPABASE_URL.startsWith("https://")&&SUPABASE_ANON_KEY.startsWith("ey")){sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);sb.auth.getSession().then(({data})=>{if(data.session)afterLogin(data.session.user)})}}
-init();
-function toggleLogin(){adminMode=!adminMode;document.getElementById('readerBox').classList.toggle('hidden',adminMode);document.getElementById('adminBox').classList.toggle('hidden',!adminMode);document.getElementById('switchBtn').textContent=adminMode?'열람 비밀번호로 돌아가기':'관리자 로그인';document.getElementById('gateError').textContent=''}
-function err(t){document.getElementById('gateError').textContent=t}
-async function readerLogin(){if(!sb)return err('사이트 설정이 아직 완료되지 않았어요. 관리자에게 문의해 주세요.');let {error}=await sb.auth.signInWithPassword({email:READER_EMAIL,password:document.getElementById('readerPass').value});if(error)return err('비밀번호를 확인해 주세요.');let {data}=await sb.auth.getUser();afterLogin(data.user)}
-async function adminLogin(){if(!sb)return err('사이트 설정이 아직 완료되지 않았어요.');let {error}=await sb.auth.signInWithPassword({email:document.getElementById('adminEmail').value,password:document.getElementById('adminPass').value});if(error)return err('관리자 로그인 정보를 확인해 주세요.');let {data}=await sb.auth.getUser();afterLogin(data.user)}
-async function afterLogin(user){currentUser=user;isAdmin=user.app_metadata?.role==='admin';document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('roleLabel').textContent=isAdmin?'ADMIN MODE':'READ ONLY';['addBtn','importBtn','exportBtn'].forEach(id=>document.getElementById(id).classList.toggle('hidden',!isAdmin));await loadEntries()}
-async function loadEntries(){let {data,error}=await sb.from('qa_entries').select('*').order('qa_date',{ascending:false});if(error){alert('무물 데이터를 불러오지 못했어요: '+error.message);return}entries=data||[];render()}
-async function logout(){if(sb)await sb.auth.signOut();currentUser=null;entries=[];document.getElementById('app').classList.add('hidden');document.getElementById('gate').classList.remove('hidden')}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){let term=document.getElementById('search').value.toLowerCase(),cat=document.getElementById('category').value,sort=document.getElementById('sort').value;let list=entries.filter(x=>(!cat||x.category===cat)&&(!term||(x.question+x.answer+(x.source||'')).toLowerCase().includes(term)));list.sort((a,b)=>sort==='new'?(b.qa_date||'').localeCompare(a.qa_date||''):(a.qa_date||'').localeCompare(b.qa_date||''));document.getElementById('total').textContent=entries.length;
-document.getElementById('cards').innerHTML=list.length?list.map(x=>`<article class="qa"><div class="meta"><span>${esc(x.qa_date||'날짜 미상')}</span><span class="tag">${esc(x.category||'기타')}</span></div><h3>Q. ${esc(x.question)}</h3><div class="answer">${esc(x.answer)}</div>${x.source?`<div class="source">출처: ${esc(x.source)}</div>`:''}${isAdmin?`<div class="actions"><button class="secondary" onclick="editEntry('${x.id}')">수정</button><button class="danger" onclick="deleteEntry('${x.id}')">삭제</button></div>`:''}</article>`).join(''):'<div class="empty">아직 등록된 무물이 없어요.<br>첫 번째 질문과 답변을 기록해 보세요 ♡</div>'}
-function openForm(x=null){if(!isAdmin)return;editing=x?.id||null;document.getElementById('formTitle').textContent=x?'무물 수정':'새 무물 기록';document.getElementById('q').value=x?.question||'';document.getElementById('a').value=x?.answer||'';document.getElementById('date').value=x?.qa_date||new Date().toISOString().slice(0,10);document.getElementById('cat').value=x?.category||'일상';document.getElementById('source').value=x?.source||'';document.getElementById('modal').classList.add('show')}
-function closeForm(){document.getElementById('modal').classList.remove('show')}
-async function saveEntry(){let question=document.getElementById('q').value.trim(),answer=document.getElementById('a').value.trim();if(!question||!answer)return alert('질문과 답변을 모두 입력해 주세요.');let item={question,answer,qa_date:document.getElementById('date').value||null,category:document.getElementById('cat').value,source:document.getElementById('source').value.trim()||null};let result=editing?await sb.from('qa_entries').update(item).eq('id',editing):await sb.from('qa_entries').insert(item);if(result.error)return alert('저장 실패: '+result.error.message);closeForm();await loadEntries()}
-function editEntry(id){if(!isAdmin)return;let x=entries.find(x=>x.id===id);if(x)openForm(x)}
-async function deleteEntry(id){if(!isAdmin||!confirm('이 기록을 삭제할까요?'))return;let {error}=await sb.from('qa_entries').delete().eq('id',id);if(error)return alert('삭제 실패: '+error.message);await loadEntries()}
-function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
-function exportCSV(){let rows=[['date','category','question','answer','source'],...entries.map(x=>[x.qa_date,x.category,x.question,x.answer,x.source])];let csv='\uFEFF'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='yoonjung_qa_archive.csv';a.click();URL.revokeObjectURL(a.href)}
-function parseCSV(t){let rows=[],row=[],v='',q=false;for(let i=0;i<t.length;i++){let c=t[i];if(q){if(c==='"'&&t[i+1]==='"'){v+='"';i++}else if(c==='"')q=false;else v+=c}else if(c==='"')q=true;else if(c===','){row.push(v);v=''}else if(c==='\n'){row.push(v);rows.push(row);row=[];v=''}else if(c!=='\r')v+=c}row.push(v);if(row.length>1||row[0])rows.push(row);return rows}
-async function importCSV(e){if(!isAdmin)return;let f=e.target.files[0];if(!f)return;try{let rows=parseCSV((await f.text()).replace(/^\uFEFF/,'')),h=rows.shift().map(x=>x.trim().toLowerCase()),ix=k=>h.indexOf(k);if(ix('question')<0||ix('answer')<0)throw Error('CSV에 question, answer 열이 필요합니다.');let data=rows.filter(r=>r[ix('question')]&&r[ix('answer')]).map(r=>({qa_date:r[ix('date')]||null,category:r[ix('category')]||'기타',question:r[ix('question')],answer:r[ix('answer')],source:r[ix('source')]||null}));if(data.length){let {error}=await sb.from('qa_entries').insert(data);if(error)throw error}alert(data.length+'개 기록을 가져왔어요.');await loadEntries()}catch(x){alert('가져오기 실패: '+x.message)}e.target.value=''}
-</script></body></html>
+const search = document.getElementById('search');
+const items = [...document.querySelectorAll('.qa')];
+const buttons = [...document.querySelectorAll('.filter')];
+let active = 'ALL';
+
+function update() {
+  const word = search.value.trim().toLowerCase();
+  let visible = 0;
+
+  items.forEach(item => {
+    const categoryOK =
+      active === 'ALL' || item.dataset.category === active;
+    const textOK = item.innerText.toLowerCase().includes(word);
+    const show = categoryOK && textOK;
+
+    item.style.display = show ? 'grid' : 'none';
+    if (show) visible++;
+  });
+
+  document.getElementById('empty').style.display =
+    visible ? 'none' : 'block';
+}
+
+search.addEventListener('input', update);
+
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    active = button.dataset.filter;
+    buttons.forEach(b => b.classList.toggle('active', b === button));
+    update();
+  });
+});
+
+items.forEach(item => {
+  item.addEventListener('click', () => {
+    item.classList.toggle('open');
+  });
+});
+</script>
+</body>
+</html>
