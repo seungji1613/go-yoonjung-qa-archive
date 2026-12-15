@@ -303,7 +303,69 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL = 'https://bytbimkoqdmouktdrhrf.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_3UjIqGgABpO2xwUV1-2Lqw_DT10X_2J';
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const AUTH_STORAGE_KEY = 'sb-bytbimkoqdmouktdrhrf-auth-token';
+
+const authStorage = {
+  async getItem(key) {
+    const localValue = localStorage.getItem(key);
+
+    if (localValue) {
+      try {
+        const parsed = JSON.parse(localValue);
+        const isAdmin = parsed?.user?.app_metadata?.role === 'admin';
+
+        if (!isAdmin) {
+          sessionStorage.setItem(key, localValue);
+          localStorage.removeItem(key);
+          return localValue;
+        }
+      } catch {}
+      return localValue;
+    }
+
+    return sessionStorage.getItem(key);
+  },
+
+  async setItem(key, value) {
+    const parsed = JSON.parse(value);
+    const isAdmin = parsed?.user?.app_metadata?.role === 'admin';
+
+    if (isAdmin) {
+      localStorage.setItem(key, value);
+      sessionStorage.removeItem(key);
+    } else {
+      sessionStorage.setItem(key, value);
+      localStorage.removeItem(key);
+    }
+  },
+
+  async removeItem(key) {
+    localStorage.removeItem(key);
+    sessionStorage.removeItem(key);
+  }
+};
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: {
+    storage: authStorage,
+    persistSession: true,
+    autoRefreshToken: true
+  }
+});
+
+// 사이트를 벗어나면 방문자 세션만 삭제
+window.addEventListener('pagehide', () => {
+  sessionStorage.removeItem(AUTH_STORAGE_KEY);
+});
+
+// 뒤로 가기로 사이트에 복귀한 경우 새로고침
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) {
+    window.location.reload();
+  }
+});
+
   async function loadQuestions() {
   const list = document.getElementById('list');
   const count = document.getElementById('count');
@@ -662,57 +724,99 @@ document.getElementById('show-visitor').addEventListener('click', () => {
   document.getElementById('visitor-panel').style.display = 'block';
 });
 
+
 document.getElementById('visitor-button').addEventListener('click', async () => {
-  const pin = document.getElementById('visitor-pin').value.trim();
+  const pinInput = document.getElementById('visitor-pin');
+  const button = document.getElementById('visitor-button');
+  const pin = pinInput.value.trim();
   const message = document.getElementById('visitor-message');
 
-  message.textContent = '확인 중...';
-
-  const { data, error } = await supabase.functions.invoke('swift-processor', {
-    body: { pin }
-  });
-
-  if (error || !data?.session) {
-    message.textContent = data?.error || '인증에 실패했습니다. 다시 확인해 주세요.';
+  if (!/^\d{4}$/.test(pin)) {
+    message.textContent = '4자리 비밀번호를 입력해 주세요.';
     return;
   }
 
-const { error: sessionError } = await supabase.auth.setSession(data.session);
+  button.disabled = true;
+  button.textContent = '확인 중...';
+  message.textContent = '';
 
-if (sessionError) {
-  message.textContent = '로그인 처리에 실패했습니다.';
-} else {
-  await loadQuestions();
-}
+  try {
+    const { data, error } = await supabase.functions.invoke('swift-processor', {
+      body: { pin }
+    });
+
+    if (error || !data?.session) {
+      message.textContent = data?.error || '인증에 실패했습니다. 다시 확인해 주세요.';
+      return;
+    }
+
+    const { error: sessionError } = await supabase.auth.setSession(data.session);
+
+    if (sessionError) {
+      message.textContent = '로그인 처리에 실패했습니다.';
+      return;
+    }
+
+    loginBox.remove();
+    await loadQuestions();
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = '로그인 중 오류가 발생했습니다.';
+  } finally {
+    button.disabled = false;
+    button.textContent = '입장하기';
+  }
 });
+
+
 
 document.getElementById('admin-button').addEventListener('click', async () => {
   const email = document.getElementById('admin-email').value.trim();
   const password = document.getElementById('admin-password').value;
+  const button = document.getElementById('admin-button');
   const message = document.getElementById('admin-message');
 
-  message.textContent = '로그인 중...';
-
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    message.textContent = '로그인 정보를 확인해 주세요.';
+  if (!email || !password) {
+    message.textContent = '이메일과 비밀번호를 입력해 주세요.';
     return;
   }
 
- if (data.user?.app_metadata?.role !== 'admin') {
-  await supabase.auth.signOut();
-  message.textContent = '관리자 권한이 없는 계정입니다.';
-  return;
-}
+  button.disabled = true;
+  button.textContent = '로그인 중...';
+  message.textContent = '';
 
-await loadQuestions();
-  adminPanel.style.display = 'block';
-loginBox.remove();
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      message.textContent = '로그인 정보를 확인해 주세요.';
+      return;
+    }
+
+    if (data.user?.app_metadata?.role !== 'admin') {
+      await supabase.auth.signOut();
+      message.textContent = '관리자 권한이 없는 계정입니다.';
+      return;
+    }
+
+    loginBox.remove();
+    adminPanel.style.display = 'block';
+
+    await loadQuestions();
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = '로그인 중 오류가 발생했습니다.';
+  } finally {
+    button.disabled = false;
+    button.textContent = '관리자 로그인';
+  }
 });
+
 
 
 const { data: { session } } = await supabase.auth.getSession();
@@ -728,6 +832,7 @@ if (session) {
 
 
 
+
 supabase.auth.onAuthStateChange((_event, session) => {
   if (session) {
     loginBox.remove();
@@ -739,8 +844,13 @@ supabase.auth.onAuthStateChange((_event, session) => {
     }
   } else {
     adminPanel.style.display = 'none';
+
+    if (!document.getElementById('login-box')) {
+      document.body.prepend(loginBox);
+    }
   }
 });
+
 
 
 </script>
