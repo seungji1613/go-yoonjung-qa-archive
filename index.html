@@ -762,28 +762,107 @@ const search = document.getElementById('search');
 const buttons = [...document.querySelectorAll('.filter')];
 let active = 'ALL';
 
-function update() {
+
+let currentPage = 1;
+const postsPerPage = 10;
+
+function update(resetPage = false) {
   const word = search.value.trim().toLowerCase();
   const items = [...document.querySelectorAll('#list .qa')];
-  let visible = 0;
 
-  items.forEach(item => {
+  const filteredItems = items.filter(item => {
     const categoryOK =
       active === 'ALL' || item.dataset.category === active;
 
     const textOK = item.innerText.toLowerCase().includes(word);
-    const show = categoryOK && textOK;
 
-    item.style.display = show ? 'grid' : 'none';
+    return categoryOK && textOK;
+  });
 
-    if (show) visible++;
+  const totalPages = Math.ceil(filteredItems.length / postsPerPage);
+
+  if (resetPage) currentPage = 1;
+
+  if (totalPages > 0 && currentPage > totalPages) {
+    currentPage = totalPages;
+  }
+
+  const start = (currentPage - 1) * postsPerPage;
+  const end = start + postsPerPage;
+
+  items.forEach(item => {
+    item.style.display = 'none';
+  });
+
+  filteredItems.slice(start, end).forEach(item => {
+    item.style.display = 'grid';
   });
 
   document.getElementById('empty').style.display =
-    visible ? 'none' : 'block';
+    filteredItems.length ? 'none' : 'block';
+
+  // 페이지 버튼 영역 만들기
+  const list = document.getElementById('list');
+  let pagination = document.getElementById('pagination');
+
+  if (!pagination) {
+    pagination = document.createElement('div');
+    pagination.id = 'pagination';
+    list.after(pagination);
+  }
+
+  pagination.innerHTML = '';
+  pagination.style.cssText = `
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:5px;
+    padding:24px 0 12px;
+  `;
+
+  if (totalPages <= 1) return;
+
+  function makeButton(label, page, isActive = false, disabled = false) {
+    const button = document.createElement('button');
+
+    button.type = 'button';
+    button.textContent = label;
+    button.disabled = disabled;
+
+    button.style.cssText = `
+      min-width:34px;
+      height:34px;
+      padding:0 10px;
+      border:1px solid ${isActive ? '#e34b4b' : '#dddddd'};
+      border-radius:2px;
+      background:${isActive ? '#e34b4b' : '#ffffff'};
+      color:${isActive ? '#ffffff' : '#555555'};
+      font-size:12px;
+      cursor:${disabled ? 'default' : 'pointer'};
+      opacity:${disabled ? '0.4' : '1'};
+    `;
+
+    button.addEventListener('click', () => {
+      currentPage = page;
+      update();
+    });
+
+    pagination.appendChild(button);
+  }
+
+  makeButton('이전', currentPage - 1, false, currentPage === 1);
+
+  for (let page = 1; page <= totalPages; page++) {
+    makeButton(String(page), page, page === currentPage);
+  }
+
+  makeButton('다음', currentPage + 1, false, currentPage === totalPages);
 }
 
-search.addEventListener('input', update);
+search.addEventListener('input', () => {
+  update(true);
+});
 
 buttons.forEach(button => {
   button.addEventListener('click', () => {
@@ -793,9 +872,10 @@ buttons.forEach(button => {
       b.classList.toggle('active', b === button);
     });
 
-    update();
+    update(true);
   });
 });
+
 </script>
   
 <script type="module">
@@ -1059,9 +1139,8 @@ document.getElementById('update-question').addEventListener('click', async () =>
     list.appendChild(article);
   });
 
-    update();
+       update(true);
 }
-
   const adminPanel = document.createElement('div');
 adminPanel.id = 'admin-panel';
 adminPanel.style.cssText = `
