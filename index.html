@@ -366,9 +366,116 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
     update();
 }
 
+  const adminPanel = document.createElement('div');
+adminPanel.id = 'admin-panel';
+adminPanel.style.cssText = `
+  display: none;
+  margin: 20px 0;
+  text-align: right;
+`;
+
+adminPanel.innerHTML = `
+  <button id="add-question" style="
+    padding: 10px 20px;
+    background: #e8cbd5;
+    border: none;
+    border-radius: 6px;
+    color: #5b424c;
+    cursor: pointer;
+    font-family: inherit;
+  ">+ 질문 추가</button>
+`;
+
+document.querySelector('#list').before(adminPanel);
+
+const addForm = document.createElement('div');
+addForm.id = 'add-form';
+addForm.style.cssText = `
+  display: none;
+  background: #fffaf9;
+  border: 1px solid #eadde1;
+  padding: 24px;
+  margin: 20px 0;
+  border-radius: 12px;
+`;
+
+addForm.innerHTML = `
+  <h3 style="font-family:serif;color:#705560;">새 질문 등록</h3>
+
+  <label>날짜</label>
+  <input id="new-date" type="date" style="display:block;width:100%;padding:10px;margin:8px 0 16px;box-sizing:border-box;">
+
+  <label>카테고리</label>
+  <select id="new-category" style="display:block;width:100%;padding:10px;margin:8px 0 16px;box-sizing:border-box;">
+    <option value="INTERVIEW">INTERVIEW</option>
+    <option value="LIVE">LIVE</option>
+    <option value="MAGAZINE">MAGAZINE</option>
+    <option value="ETC">ETC</option>
+  </select>
+
+  <label>질문</label>
+  <textarea id="new-question" placeholder="질문을 입력해 주세요." style="display:block;width:100%;padding:10px;margin:8px 0 16px;box-sizing:border-box;"></textarea>
+
+  <label>답변</label>
+  <textarea id="new-answer" placeholder="답변을 입력해 주세요." style="display:block;width:100%;padding:10px;margin:8px 0 16px;box-sizing:border-box;"></textarea>
+
+  <label>출처</label>
+  <input id="new-source" placeholder="예: Instagram" style="display:block;width:100%;padding:10px;margin:8px 0 16px;box-sizing:border-box;">
+
+  <button id="save-question">저장하기</button>
+  <button id="cancel-question">취소</button>
+  <p id="form-message"></p>
+`;
+
+adminPanel.after(addForm);
+
+document.getElementById('add-question').addEventListener('click', () => {
+  addForm.style.display = 'block';
+  document.getElementById('form-message').textContent = '';
+});
+
+document.getElementById('cancel-question').addEventListener('click', () => {
+  addForm.style.display = 'none';
+});
+
+document.getElementById('save-question').addEventListener('click', async () => {
+  const qa_date = document.getElementById('new-date').value;
+  const category = document.getElementById('new-category').value;
+  const question = document.getElementById('new-question').value.trim();
+  const answer = document.getElementById('new-answer').value.trim();
+  const source = document.getElementById('new-source').value.trim();
+  const message = document.getElementById('form-message');
+
+  if (!qa_date || !question || !answer) {
+    message.textContent = '날짜, 질문, 답변을 입력해 주세요.';
+    return;
+  }
+
+  message.textContent = '저장 중...';
+
+  const { error } = await supabase
+    .from('qa_entries')
+    .insert([{ qa_date, category, question, answer, source }]);
+
+  if (error) {
+    console.error(error);
+    message.textContent = '저장 실패: ' + error.message;
+    return;
+  }
+
+  message.textContent = '저장되었습니다!';
+
+  document.getElementById('new-question').value = '';
+  document.getElementById('new-answer').value = '';
+  document.getElementById('new-source').value = '';
+
+  await loadQuestions();
+  addForm.style.display = 'none';
+});
+
 const loginBox = document.createElement('section');
 loginBox.id = 'login-box';
-
+  
 loginBox.style.cssText = `
   position:fixed;
   inset:0;
@@ -479,21 +586,38 @@ document.getElementById('admin-button').addEventListener('click', async () => {
 }
 
 await loadQuestions();
+  adminPanel.style.display = 'block';
 loginBox.remove();
 });
+
 
 const { data: { session } } = await supabase.auth.getSession();
 
 if (session) {
   loginBox.remove();
   await loadQuestions();
+
+  if (session.user?.app_metadata?.role === 'admin') {
+    adminPanel.style.display = 'block';
+  }
 }
+
+
 
 supabase.auth.onAuthStateChange((_event, session) => {
   if (session) {
     loginBox.remove();
+
+    if (session.user?.app_metadata?.role === 'admin') {
+      adminPanel.style.display = 'block';
+    } else {
+      adminPanel.style.display = 'none';
+    }
+  } else {
+    adminPanel.style.display = 'none';
   }
 });
+
 
 </script>
 
