@@ -11,16 +11,19 @@
 
 <style>
 
+
 :root {
-  --bg: #faf6f5;
+  --bg: #f5f5f5;
   --white: #ffffff;
-  --navy: #765462;
-  --blue: #a77d8d;
-  --text: #51464b;
-  --muted: #a99ba0;
-  --line: #eee3e7;
-  --soft: #f8edf1;
+  --navy: #333333;
+  --blue: #e34b4b;
+  --text: #333333;
+  --muted: #888888;
+  --line: #e5e5e5;
+  --soft: #f7f7f7;
+  --point: #e34b4b;
 }
+
 
 * { box-sizing: border-box; }
 
@@ -64,6 +67,7 @@ header {
 }
 
 
+
 .cafe-cover {
   margin-top: 22px;
   min-height: 210px;
@@ -71,32 +75,32 @@ header {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background:
-    linear-gradient(120deg, rgba(255,255,255,0.35), transparent 60%),
-    linear-gradient(120deg, #f2dce4, #f8e9ed 65%, #eee0dc);
-  border: 1px solid #ead8df;
-  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-top: 3px solid #e34b4b;
+  border-radius: 2px;
 }
 
 .cover-label {
   font-size: 10px;
   letter-spacing: 2px;
-  color: #77d8d;
+  color: #e34b4b;
   margin-bottom: 12px;
 }
 
 .cover-title {
   margin: 0;
-  color: #765462;
+  color: #333;
   font-size: clamp(25px, 5vw, 36px);
   letter-spacing: -1.5px;
 }
 
 .cover-description {
   margin: 12px 0 0;
-  color: #987987;
+  color: #888;
   font-size: 13px;
 }
+
 
 .cafe-info {
   display: flex;
@@ -109,27 +113,27 @@ header {
   font-size: 12px;
 }
 
+
 .workspace {
   display: grid;
-  grid-template-columns: 215px minmax(0, 1fr);
-  gap: 24px;
-  padding: 26px 0 75px;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 18px;
+  padding: 22px 0 75px;
   align-items: start;
 }
 
-
 .sidebar {
   background: #fff;
-  border: 1px solid #eee3e7;
-  border-radius: 10px;
-  padding: 22px 18px;
+  border: 1px solid #e8e2e4;
+  border-radius: 2px;
+  padding: 18px 14px;
   height: fit-content;
 }
 
 .sidebar-title {
-  margin: 0 0 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #eee3e7;
+  margin: 0 0 14px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #e9e3e5;
   color: #765462;
   font-size: 15px;
   font-weight: 700;
@@ -138,40 +142,41 @@ header {
 .filters {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 2px;
 }
 
 .filter {
   width: 100%;
-  padding: 11px 13px;
+  padding: 10px 12px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 2px;
   background: transparent;
-  color: #766970;
+  color: #655b60;
   text-align: left;
-  font-size: 14px;
+  font-size: 13px;
   cursor: pointer;
-  transition: 0.2s;
+  transition: background 0.15s;
 }
 
+
 .filter:hover {
-  background: #faf2f5;
-  color: #765462;
+  background: #f7f7f7;
+  color: #e34b4b;
 }
 
 .filter.active {
-  background: #f7e9ee;
-  color: #765462;
+  background: #fdf0f0;
+  color: #d93636;
   font-weight: 700;
+  border-left: 3px solid #e34b4b;
 }
-
 
 .board-main {
   min-width: 0;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 24px;
+  background: #fff;
+  border: 1px solid #e8e2e4;
+  border-radius: 2px;
+  padding: 22px 24px;
 }
 
 .board-top {
@@ -179,7 +184,9 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 15px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e9e3e5;
 }
 
 .section-head h2 {
@@ -387,6 +394,101 @@ footer {
   letter-spacing: 1.5px;
 }
 
+.list-head {
+  display: grid;
+  grid-template-columns: 65px 100px minmax(0, 1fr) 100px;
+  align-items: center;
+  padding: 13px 16px;
+  background: #f7f7f7;
+  border-top: 1px solid #444;
+  border-bottom: 1px solid #ddd;
+  color: #555;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.qa {
+  display: grid;
+  grid-template-columns: 65px 100px minmax(0, 1fr) 100px;
+  align-items: center;
+  gap: 0;
+  padding: 17px 16px;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.qa:hover {
+  background: #fafafa;
+}
+
+.qa .date {
+  grid-column: 4;
+  grid-row: 1;
+  padding: 0;
+  color: #888;
+  font-size: 12px;
+  text-align: center;
+}
+
+.qa .category {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid #e5e5e5;
+  border-radius: 2px;
+  background: #fff;
+  color: #777;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.qa > div {
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.qa .question {
+  margin: 0;
+  color: #333;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.qa .answer {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid #eee;
+  border-radius: 2px;
+  background: #fafafa;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.qa.open {
+  background: #fff;
+}
+
+.qa .arrow {
+  display: none;
+}
+
+.post-number {
+  grid-column: 1;
+  grid-row: 1;
+  color: #999;
+  font-size: 12px;
+  text-align: center;
+}
+
 @media(max-width:700px) {
   .page {
     width: calc(100% - 24px);
@@ -511,6 +613,13 @@ footer {
         <span>등록된 게시글</span>
         <strong><span id="count">00</span> POSTS</strong>
       </div>
+
+<div class="list-head">
+  <span>번호</span>
+  <span>분류</span>
+  <span>제목</span>
+  <span>날짜</span>
+</div>
 
       <div id="list"></div>
 
@@ -660,9 +769,12 @@ window.addEventListener('pageshow', (event) => {
   count.textContent = String(data.length).padStart(2, '0');
 const { data: { session } } = await supabase.auth.getSession();
 const isAdmin = session?.user?.app_metadata?.role === 'admin';
-  data.forEach(entry => {
-    const article = document.createElement('article');
+ data.forEach((entry, index) => {
+  const article = document.createElement('article');
     article.className = 'qa';
+   const number = document.createElement('span');
+number.className = 'post-number';
+number.textContent = String(data.length - index);
     article.dataset.category = entry.category || 'ETC';
 
     const date = document.createElement('time');
@@ -688,7 +800,7 @@ const isAdmin = session?.user?.app_metadata?.role === 'admin';
     arrow.textContent = '›';
 
     content.append(category, question, answer);
-    article.append(date, content, arrow);
+   article.append(number, category, content, date);
 
     
 article.addEventListener('click', () => {
