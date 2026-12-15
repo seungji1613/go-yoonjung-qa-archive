@@ -317,11 +317,11 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
     .order('qa_date', { ascending: false });
 
   if (error) {
-    console.error('Q&A 불러오기 오류:', error);
-    list.innerHTML = '<p style="text-align:center;padding:30px;color:#a3949b;">질문을 불러오지 못했습니다.</p>';
-    count.textContent = '—';
-    return;
-  }
+  console.error('Q&A 불러오기 오류:', error);
+  list.innerHTML = '<p style="text-align:center;padding:30px;color:#a3949b;">오류: ' + error.message + '</p>';
+  count.textContent = '—';
+  return;
+}
 
   list.innerHTML = '';
   count.textContent = String(data.length).padStart(2, '0');
