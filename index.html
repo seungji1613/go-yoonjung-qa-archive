@@ -1018,13 +1018,34 @@ if (isAdmin) {
   const actions = document.createElement('div');
   actions.style.cssText = 'margin-top:15px; display:flex; gap:8px;';
 
+  
   const editButton = document.createElement('button');
   editButton.textContent = '수정';
   editButton.type = 'button';
+  editButton.style.cssText = `
+    padding:7px 15px;
+    border:1px solid #dedede;
+    border-radius:2px;
+    background:#ffffff;
+    color:#555555;
+    font-size:12px;
+    cursor:pointer;
+    font-family:inherit;
+  `;
 
   const deleteButton = document.createElement('button');
   deleteButton.textContent = '삭제';
   deleteButton.type = 'button';
+  deleteButton.style.cssText = `
+    padding:7px 15px;
+    border:1px solid #e34b4b;
+    border-radius:2px;
+    background:#e34b4b;
+    color:#ffffff;
+    font-size:12px;
+    cursor:pointer;
+    font-family:inherit;
+  `;
 
   
 editButton.addEventListener('click', (event) => {
