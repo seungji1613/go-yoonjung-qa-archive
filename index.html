@@ -560,18 +560,184 @@ adminPanel.style.cssText = `
   text-align: right;
 `;
 
-adminPanel.innerHTML = `
-  <button id="add-question" style="
-    padding: 10px 20px;
-    background: #e8cbd5;
-    border: none;
-    border-radius: 6px;
-    color: #5b424c;
-    cursor: pointer;
-    font-family: inherit;
-  ">+ 질문 추가</button>
+
+dminPanel.innerHTML = `
+  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+    <button id="export-csv" style="
+      padding:10px 16px;
+      background:#f4eeee;
+      border:1px solid #eadde1;
+      border-radius:6px;
+      color:#705560;
+      cursor:pointer;
+      font-family:inherit;
+    ">CSV 내보내기</button>
+
+    <button id="import-csv" style="
+      padding:10px 16px;
+      background:#f4eeee;
+      border:1px solid #eadde1;
+      border-radius:6px;
+      color:#705560;
+      cursor:pointer;
+      font-family:inherit;
+    ">CSV 가져오기</button>
+
+    <button id="add-question" style="
+      padding:10px 20px;
+      background:#e8cbd5;
+      border:none;
+      border-radius:6px;
+      color:#5b424c;
+      cursor:pointer;
+      font-family:inherit;
+    ">+ 질문 추가</button>
+  </div>
 `;
 
+document.getElementById('export-csv').addEventListener('click', async () => {
+  const { data, error } = await supabase
+    .from('qa_entries')
+    .select('*')
+    .order('qa_date', { ascending: false });
+
+  if (error) {
+    alert('CSV 내보내기에 실패했습니다: ' + error.message);
+    return;
+  }
+
+  const headers = ['qa_date', 'category', 'question', 'answer', 'source'];
+
+  const escapeCSV = (value) => {
+    const text = String(value ?? '');
+    return '"' + text.replace(/"/g, '""') + '"';
+  };
+
+  const rows = [
+    headers.join(','),
+    ...data.map(entry =>
+      headers.map(header => escapeCSV(entry[header])).join(',')
+    )
+  ];
+
+  const csv = '\uFEFF' + rows.join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'goyounjung-qa-archive.csv';
+  link.click();
+
+  URL.revokeObjectURL(url);
+});
+
+const csvInput = document.createElement('input');
+csvInput.type = 'file';
+csvInput.accept = '.csv,text/csv';
+csvInput.style.display = 'none';
+document.body.appendChild(csvInput);
+
+document.getElementById('import-csv').addEventListener('click', () => {
+  csvInput.click();
+});
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let value = '';
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+
+    if (char === '"') {
+      if (quoted && text[i + 1] === '"') {
+        value += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (char === ',' && !quoted) {
+      row.push(value);
+      value = '';
+    } else if ((char === '\n' || char === '\r') && !quoted) {
+      if (char === '\r' && text[i + 1] === '\n') i++;
+      row.push(value);
+      if (row.some(cell => cell.trim() !== '')) rows.push(row);
+      row = [];
+      value = '';
+    } else {
+      value += char;
+    }
+  }
+
+  row.push(value);
+  if (row.some(cell => cell.trim() !== '')) rows.push(row);
+
+  return rows;
+}
+
+csvInput.addEventListener('change', async () => {
+  const file = csvInput.files[0];
+  if (!file) return;
+
+  try {
+    const text = (await file.text()).replace(/^\uFEFF/, '');
+    const rows = parseCSV(text);
+
+    if (rows.length < 2) {
+      alert('등록할 데이터가 없습니다.');
+      return;
+    }
+
+    const headers = rows[0].map(h => h.trim());
+    const required = ['qa_date', 'category', 'question', 'answer', 'source'];
+
+    if (!required.every(h => headers.includes(h))) {
+      alert('CSV 제목 행을 확인해 주세요. 필수 열: ' + required.join(', '));
+      return;
+    }
+
+    const entries = rows.slice(1).map(row => {
+      const entry = {};
+      headers.forEach((header, index) => {
+        entry[header] = row[index] ?? '';
+      });
+      return entry;
+    });
+
+    if (entries.some(entry =>
+      !/^\d{4}-\d{2}-\d{2}$/.test(entry.qa_date) ||
+      !entry.question.trim() ||
+      !entry.answer.trim()
+    )) {
+      alert('날짜는 YYYY-MM-DD 형식이어야 하며 질문과 답변은 필수입니다.');
+      return;
+    }
+
+    if (!confirm(`${entries.length}개의 질문을 등록할까요?`)) return;
+
+    const { error } = await supabase
+      .from('qa_entries')
+      .insert(entries);
+
+    if (error) {
+      alert('가져오기 실패: ' + error.message);
+      return;
+    }
+
+    alert(`${entries.length}개의 질문을 등록했습니다.`);
+    await loadQuestions();
+
+  } catch (error) {
+    console.error(error);
+    alert('CSV 파일을 읽는 중 오류가 발생했습니다.');
+  } finally {
+    csvInput.value = '';
+  }
+});
+a
 document.querySelector('#list').before(adminPanel);
 
 const addForm = document.createElement('div');
