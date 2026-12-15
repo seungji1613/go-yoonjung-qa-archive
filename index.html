@@ -1096,7 +1096,11 @@ editButton.addEventListener('click', (event) => {
 
     <p id="edit-message" style="font-size:12px;color:#e34b4b;"></p>
   `;
-
+editForm.style.setProperty('background', '#ffffff', 'important');
+editForm.style.setProperty('background-color', '#ffffff', 'important');
+editForm.style.setProperty('border', '1px solid #dedede', 'important');
+editForm.style.setProperty('border-top', '2px solid #e34b4b', 'important');
+  
   article.after(editForm);
 
   document.getElementById('edit-date').value = entry.qa_date || '';
