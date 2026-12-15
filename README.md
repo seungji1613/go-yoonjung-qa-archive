@@ -17,13 +17,13 @@ This is a deployable project starter, not yet a published URL. You need your own
    - one admin user with your own email and a strong password;
    - one read-only visitor user with email `reader@example.com` and a strong shared viewing password.
    Disable public sign-ups in Authentication settings.
-4. In SQL Editor, replace `YOUR_ADMIN_EMAIL` in the final UPDATE statement with your admin email and run that UPDATE. Check that the admin user's `app_metadata` contains `{"role":"admin"}`.
-5. Copy Project URL and anon/public key from Project Settings > API.
+4. In SQL Editor, replace `jangsj1613@naver.com` in the final UPDATE statement with your admin email and run that UPDATE. Check that the admin user's `app_metadata` contains `{"role":"admin"}`.
+6. Copy Project URL and anon/public key from Project Settings > API.
 
 ### 2) Configure the site
 Open `index.html` and replace:
-- `YOUR_SUPABASE_URL`
-- `YOUR_SUPABASE_ANON_KEY`
+- `https://cveuzwwtiqxibgsgiluv.supabase.co`
+- `sb_publishable__L8BuUjEGrQQUfOkUSlYiQ_8I0DZA3Q`
 
 The anon/public key is intended for browser use; never put a Supabase service-role key in this file.
 
