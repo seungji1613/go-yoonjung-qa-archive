@@ -232,52 +232,59 @@ header {
   font-size: 13px;
 }
 
+
 .qa {
   display: grid;
   grid-template-columns: 95px minmax(0, 1fr) 18px;
   gap: 14px;
   align-items: start;
-  padding: 21px 8px;
-  border-bottom: 1px solid var(--line);
+  padding: 23px 12px;
+  border-bottom: 1px solid #f0e7ea;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
 .qa:hover {
-  background: #fafbfd;
+  background: #fdf8fa;
 }
 
 .date {
-  padding-top: 2px;
-  color: var(--muted);
+  padding-top: 3px;
+  color: #ad9da4;
   font-size: 11px;
+  letter-spacing: 0.2px;
 }
 
 .category {
   display: inline-block;
   margin-bottom: 8px;
-  color: var(--blue);
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: #f8edf1;
+  color: #a77d8d;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: .5px;
+  letter-spacing: 0.4px;
 }
 
 .question {
   margin: 0;
-  color: #343d48;
+  color: #51464b;
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.8;
   font-weight: 600;
 }
 
 .answer {
   display: none;
-  margin: 13px 0 0;
-  padding: 15px;
+  margin: 15px 0 0;
+  padding: 18px 20px;
+  border: 1px solid #f0e5e9;
   border-radius: 6px;
-  background: #f6f8fa;
-  color: #65717e;
+  background: #fcf8f9;
+  color: #74666c;
   font-size: 13px;
-  line-height: 1.9;
+  line-height: 2;
   white-space: pre-line;
 }
 
@@ -286,8 +293,8 @@ header {
 }
 
 .arrow {
-  color: #9aa5b1;
-  transition: transform .2s;
+  color: #b99aa7;
+  transition: transform 0.2s;
 }
 
 .qa.open .arrow {
@@ -298,50 +305,77 @@ header {
   display: none;
   padding: 55px 15px;
   text-align: center;
-  color: var(--muted);
+  color: #a99ba0;
   font-size: 13px;
 }
+
 
 #admin-panel {
   margin: 18px 0;
   text-align: right;
 }
 
+
 #admin-panel button,
 #add-form button,
 #edit-form button,
 .qa button {
-  border: 1px solid #dce2e9;
-  border-radius: 5px;
-  padding: 9px 13px;
-  background: #f5f7f9;
-  color: #40546c;
+  border: 1px solid #ead9e0;
+  border-radius: 6px;
+  padding: 9px 14px;
+  background: #fbf4f6;
+  color: #765462;
   cursor: pointer;
   font-size: 12px;
+  transition: 0.2s;
+}
+
+#admin-panel button:hover,
+#add-form button:hover,
+#edit-form button:hover,
+.qa button:hover {
+  background: #f4e5eb;
 }
 
 #admin-panel button:last-child {
-  background: var(--navy);
+  background: #a77d8d;
   color: white;
-  border-color: var(--navy);
+  border-color: #a77d8d;
 }
 
+#admin-panel button:last-child:hover {
+  background: #916879;
+}
+
+
+
 #add-form, #edit-form {
-  background: #fafbfd !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 8px !important;
-  padding: 22px !important;
-  color: var(--text);
+  background: #fdf9fa !important;
+  border: 1px solid #eee0e5 !important;
+  border-radius: 9px !important;
+  padding: 24px !important;
+  color: #51464b;
 }
 
 #add-form input, #add-form textarea, #add-form select,
 #edit-form input, #edit-form textarea, #edit-form select {
   width: 100%;
-  padding: 11px;
+  padding: 12px;
   margin: 8px 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: white;
+  border: 1px solid #eadde2;
+  border-radius: 6px;
+  background: #fff;
+  color: #51464b;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+#add-form input:focus, #add-form textarea:focus,
+#add-form select:focus, #edit-form input:focus,
+#edit-form textarea:focus, #edit-form select:focus {
+  border-color: #c69aaa;
+  box-shadow: 0 0 0 3px rgba(198,154,170,0.12);
 }
 
 footer {
