@@ -1276,16 +1276,15 @@ editButton.addEventListener('click', (event) => {
   80
 );
 
-document.getElementById('edit-question-editor')
+editForm.querySelector('#edit-question-editor')
   .replaceWith(editQuestionEditor.element);
-
 const editAnswerEditor = createImageEditor(
   'edit-answer',
   '답변을 입력해 주세요.',
   120
 );
 
-document.getElementById('edit-answer-editor')
+editForm.querySelector('#edit-answer-editor')
   .replaceWith(editAnswerEditor.element);
 editForm.style.setProperty('background', '#ffffff', 'important');
 editForm.style.setProperty('background-color', '#ffffff', 'important');
