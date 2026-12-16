@@ -1033,11 +1033,27 @@ image.style.cssText = `
 image.title = '클릭하면 사진 삭제';
 
 image.addEventListener('click', () => {
-  if (confirm('이 사진을 삭제할까요?')) {
-    imageWrapper.remove();
+  const size = prompt(
+    '사진 크기를 선택해 주세요.\n\n25 : 작게\n50 : 보통\n75 : 크게\n100 : 원본\n0 : 사진 삭제',
+    '50'
+  );
+
+  if (size === null) return;
+
+  if (size === '0') {
+    if (confirm('이 사진을 삭제할까요?')) {
+      imageWrapper.remove();
+    }
+    return;
+  }
+
+  if (['25', '50', '75', '100'].includes(size)) {
+    image.style.width = size + '%';
+    image.style.height = 'auto';
+  } else {
+    alert('25, 50, 75, 100 또는 0을 입력해 주세요.');
   }
 });
-
 imageWrapper.appendChild(image);
 
 area.focus();
@@ -1067,21 +1083,36 @@ fileInput.value = '';
   return {
     element: editor,
     getHTML: () => area.innerHTML,
-  setHTML: (html) => {
+ setHTML: (html) => {
   area.innerHTML = html || '';
 
   area.querySelectorAll('img').forEach((image) => {
     image.style.cursor = 'pointer';
-    image.title = '클릭하면 사진 삭제';
+    image.title = '클릭하면 사진 크기 조절';
 
     image.addEventListener('click', () => {
-      if (confirm('이 사진을 삭제할까요?')) {
-        image.remove();
+      const size = prompt(
+        '사진 크기를 선택해 주세요.\n\n25 : 작게\n50 : 보통\n75 : 크게\n100 : 원본\n0 : 사진 삭제',
+        '50'
+      );
+
+      if (size === null) return;
+
+      if (size === '0') {
+        if (confirm('이 사진을 삭제할까요?')) {
+          image.remove();
+        }
+        return;
+      }
+
+      if (['25', '50', '75', '100'].includes(size)) {
+        image.style.width = size + '%';
+        image.style.height = 'auto';
+      } else {
+        alert('25, 50, 75, 100 또는 0을 입력해 주세요.');
       }
     });
   });
-}
-  };
 }
   // 질문과 답변의 글자 및 사진 안전하게 표시
 function renderRichText(element, html) {
