@@ -1563,9 +1563,10 @@ addForm.id = 'add-form';
 
 addForm.style.cssText = `
   display: none;
-  background: #ffffff;
-  border: 1px solid #dedede;
-  border-top: 2px solid #e34b4b;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1px solid #dedede !important;
+  border-top: 2px solid #e34b4b !important;
   padding: 24px;
   margin: 20px 0;
   border-radius: 2px;
@@ -1654,8 +1655,10 @@ const answer = newAnswerEditor.getHTML().trim();
   }
 newQuestionEditor.setHTML('');
 newAnswerEditor.setHTML('');
-  message.textContent = '저장되었습니다!';
 
+message.textContent = '저장되었습니다!';
+
+await loadQuestions();
   document.getElementById('new-question').value = '';
   document.getElementById('new-answer').value = '';
   document.getElementById('new-source').value = '';
