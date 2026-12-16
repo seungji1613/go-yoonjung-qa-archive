@@ -434,17 +434,19 @@ footer {
   text-align: center;
 }
 
+
 .qa {
   display: grid;
   grid-template-columns: 65px 100px minmax(0, 1fr) 100px;
   align-items: center;
   gap: 0;
-  padding: 16px;
-  border-bottom: 1px solid #ededed;
+  padding: 20px 16px;
+  border-bottom: 1px solid #eaeaea;
   background: #fff;
   cursor: pointer;
   transition: background 0.15s;
 }
+
 
 .qa:hover {
   background: #fafafa;
@@ -526,32 +528,39 @@ footer {
   text-align: center;
 }
 
+
 .qa .question {
-  color: #333;
-  font-size: 13px;
+  color: #333333;
+  font-size: 14px;
   font-weight: 400;
-  line-height: 1.7;
+  line-height: 1.9;
+  letter-spacing: -0.2px;
   transition: color 0.15s;
 }
+
 
 .qa:hover .question {
   color: #d93636;
 }
 
 
+
 .qa .answer {
   grid-column: 1 / -1;
   margin-top: 20px;
-  padding: 22px 24px;
+  padding: 24px 26px;
   border: 1px solid #eeeeee;
   border-left: 3px solid #cccccc;
   border-radius: 2px;
   background: #fafafa;
   color: #555555;
   font-size: 13px;
-  line-height: 2.1;
+  line-height: 2.2;
+  letter-spacing: -0.1px;
   white-space: pre-line;
+  word-break: break-word;
 }
+
 
 
 .qa.open {
