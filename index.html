@@ -1012,10 +1012,33 @@ uploadButton.addEventListener('mousedown', saveCursorPosition);
 
     area.focus();
 
-  const image = document.createElement('img');
+  const imageWrapper = document.createElement('span');
+imageWrapper.style.cssText = `
+  display:inline-block;
+  position:relative;
+  max-width:100%;
+  margin:10px 0;
+`;
+
+const image = document.createElement('img');
 image.src = data.publicUrl;
 image.alt = '첨부 이미지';
-image.style.cssText = 'display:block;max-width:100%;height:auto;margin:10px 0;';
+image.style.cssText = `
+  display:block;
+  max-width:100%;
+  height:auto;
+  cursor:pointer;
+`;
+
+image.title = '클릭하면 사진 삭제';
+
+image.addEventListener('click', () => {
+  if (confirm('이 사진을 삭제할까요?')) {
+    imageWrapper.remove();
+  }
+});
+
+imageWrapper.appendChild(image);
 
 area.focus();
 
@@ -1023,7 +1046,7 @@ const selection = window.getSelection();
 
 if (savedRange && area.contains(savedRange.startContainer)) {
   savedRange.deleteContents();
-  savedRange.insertNode(image);
+ savedRange.insertNode(imageWrapper);
 
   const range = document.createRange();
   range.setStartAfter(image);
@@ -1034,9 +1057,8 @@ if (savedRange && area.contains(savedRange.startContainer)) {
 
   savedRange = range.cloneRange();
 } else {
-  area.appendChild(image);
+  area.appendChild(imageWrapper);
 }
-
 uploadButton.disabled = false;
 uploadButton.textContent = '사진 삽입';
 fileInput.value = '';
