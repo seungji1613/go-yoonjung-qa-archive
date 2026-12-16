@@ -1067,9 +1067,20 @@ fileInput.value = '';
   return {
     element: editor,
     getHTML: () => area.innerHTML,
-    setHTML: (html) => {
-      area.innerHTML = html || '';
-    }
+  setHTML: (html) => {
+  area.innerHTML = html || '';
+
+  area.querySelectorAll('img').forEach((image) => {
+    image.style.cursor = 'pointer';
+    image.title = '클릭하면 사진 삭제';
+
+    image.addEventListener('click', () => {
+      if (confirm('이 사진을 삭제할까요?')) {
+        image.remove();
+      }
+    });
+  });
+}
   };
 }
   // 질문과 답변의 글자 및 사진 안전하게 표시
