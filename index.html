@@ -1583,11 +1583,12 @@ categoryPanel.innerHTML = `
 `;
 
 adminPanel.after(categoryPanel);
+
 function renderCategoryManagementList() {
   const categoryList = categoryPanel.querySelector('#category-list');
   categoryList.innerHTML = '';
 
-  categories.forEach(category => {
+  categories.forEach((category, index) => {
     const item = document.createElement('div');
 
     item.style.cssText = `
@@ -1605,7 +1606,37 @@ function renderCategoryManagementList() {
     name.textContent = category.name;
 
     const actions = document.createElement('div');
-    actions.style.cssText = 'display:flex;gap:6px;';
+    actions.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;';
+
+    const upButton = document.createElement('button');
+    upButton.type = 'button';
+    upButton.textContent = '↑';
+    upButton.disabled = index === 0;
+    upButton.style.cssText = `
+      padding:6px 10px;
+      background:#ffffff;
+      border:1px solid #dedede;
+      color:#555555;
+      cursor:pointer;
+      font-size:13px;
+      opacity:${index === 0 ? '0.3' : '1'};
+    `;
+    upButton.addEventListener('click', () => moveCategory(index, -1));
+
+    const downButton = document.createElement('button');
+    downButton.type = 'button';
+    downButton.textContent = '↓';
+    downButton.disabled = index === categories.length - 1;
+    downButton.style.cssText = `
+      padding:6px 10px;
+      background:#ffffff;
+      border:1px solid #dedede;
+      color:#555555;
+      cursor:pointer;
+      font-size:13px;
+      opacity:${index === categories.length - 1 ? '0.3' : '1'};
+    `;
+    downButton.addEventListener('click', () => moveCategory(index, 1));
 
     const renameButton = document.createElement('button');
     renameButton.type = 'button';
@@ -1662,64 +1693,102 @@ function renderCategoryManagementList() {
       });
     }
 
-    actions.appendChild(renameButton);
     const deleteButton = document.createElement('button');
-deleteButton.type = 'button';
-deleteButton.textContent = '삭제';
-deleteButton.style.cssText = `
-  padding:6px 10px;
-  background:#ffffff;
-  border:1px solid #e5bcbc;
-  color:#d9534f;
-  cursor:pointer;
-  font-size:12px;
-`;
+    deleteButton.type = 'button';
+    deleteButton.textContent = '삭제';
+    deleteButton.style.cssText = `
+      padding:6px 10px;
+      background:#ffffff;
+      border:1px solid #e5bcbc;
+      color:#d9534f;
+      cursor:pointer;
+      font-size:12px;
+    `;
 
-if (category.code === 'ETC') {
-  deleteButton.disabled = true;
-  deleteButton.style.opacity = '0.4';
-  deleteButton.style.cursor = 'not-allowed';
-} else {
-  deleteButton.addEventListener('click', async () => {
-    if (!confirm(
-      `"${category.name}" 카테고리를 삭제할까요?\n\n해당 카테고리의 질문은 모두 "기타"로 이동합니다.`
-    )) return;
+    if (category.code === 'ETC') {
+      deleteButton.disabled = true;
+      deleteButton.style.opacity = '0.4';
+      deleteButton.style.cursor = 'not-allowed';
+    } else {
+      deleteButton.addEventListener('click', async () => {
+        if (!confirm(
+          `"${category.name}" 카테고리를 삭제할까요?\n\n해당 카테고리의 질문은 모두 "기타"로 이동합니다.`
+        )) return;
 
-    const { error: moveError } = await supabase
-      .from('qa_entries')
-      .update({ category: 'ETC' })
-      .eq('category', category.code);
+        const { error: moveError } = await supabase
+          .from('qa_entries')
+          .update({ category: 'ETC' })
+          .eq('category', category.code);
 
-    if (moveError) {
-      alert('질문 이동에 실패했습니다: ' + moveError.message);
-      return;
+        if (moveError) {
+          alert('질문 이동에 실패했습니다: ' + moveError.message);
+          return;
+        }
+
+        const { error: deleteError } = await supabase
+          .from('qa_categories')
+          .delete()
+          .eq('code', category.code);
+
+        if (deleteError) {
+          alert('카테고리 삭제에 실패했습니다: ' + deleteError.message);
+          return;
+        }
+
+        await loadCategories();
+        renderCategoryManagementList();
+        renderCategoryButtons();
+        await loadQuestions();
+
+        alert('카테고리가 삭제되었습니다.');
+      });
     }
 
-    const { error: deleteError } = await supabase
-      .from('qa_categories')
-      .delete()
-      .eq('code', category.code);
+    actions.appendChild(upButton);
+    actions.appendChild(downButton);
+    actions.appendChild(renameButton);
+    actions.appendChild(deleteButton);
 
-    if (deleteError) {
-      alert('카테고리 삭제에 실패했습니다: ' + deleteError.message);
-      return;
-    }
-
-    await loadCategories();
-    renderCategoryManagementList();
-    renderCategoryButtons();
-    await loadQuestions();
-
-    alert('카테고리가 삭제되었습니다.');
-  });
-}
-
-actions.appendChild(deleteButton);
     item.appendChild(name);
     item.appendChild(actions);
     categoryList.appendChild(item);
   });
 }
+
+async function moveCategory(index, direction) {
+  const newIndex = index + direction;
+
+  if (newIndex < 0 || newIndex >= categories.length) return;
+
+  const reordered = [...categories];
+  const temp = reordered[index];
+
+  reordered[index] = reordered[newIndex];
+  reordered[newIndex] = temp;
+
+  const updates = await Promise.all(
+    reordered.map((category, i) =>
+      supabase
+        .from('qa_categories')
+        .update({ sort_order: i + 1 })
+        .eq('code', category.code)
+    )
+  );
+
+  const failed = updates.find(result => result.error);
+
+  if (failed) {
+    alert('순서 저장에 실패했습니다: ' + failed.error.message);
+    await loadCategories();
+    renderCategoryManagementList();
+    return;
+  }
+
+  await loadCategories();
+  renderCategoryManagementList();
+  renderCategoryButtons();
+}
+
 
 document.getElementById('manage-categories').addEventListener('click', () => {
   renderCategoryManagementList();
