@@ -721,13 +721,11 @@ footer {
     <aside class="sidebar">
       <h3 class="sidebar-title">게시판 메뉴</h3>
 
-      <div class="filters">
-        <button class="filter active" data-filter="ALL">전체 글</button>
-        <button class="filter" data-filter="INTERVIEW">인터뷰</button>
-        <button class="filter" data-filter="LIVE">라이브</button>
-        <button class="filter" data-filter="MAGAZINE">매거진</button>
-        <button class="filter" data-filter="ETC">기타</button>
-      </div>
+  
+<div class="filters" id="filters">
+  <button class="filter active" data-filter="ALL">전체 글</button>
+</div>
+
     </aside>
 
     <section class="board-main">
@@ -773,7 +771,7 @@ footer {
   
 <script>
 const search = document.getElementById('search');
-const buttons = [...document.querySelectorAll('.filter')];
+
 let active = 'ALL';
 
 
@@ -877,17 +875,17 @@ function update(resetPage = false) {
 search.addEventListener('input', () => {
   update(true);
 });
+document.getElementById('filters').addEventListener('click', (event) => {
+  const button = event.target.closest('.filter');
+  if (!button) return;
 
-buttons.forEach(button => {
-  button.addEventListener('click', () => {
-    active = button.dataset.filter;
+  active = button.dataset.filter;
 
-    buttons.forEach(b => {
-      b.classList.toggle('active', b === button);
-    });
-
-    update(true);
+  document.querySelectorAll('#filters .filter').forEach(b => {
+    b.classList.toggle('active', b === button);
   });
+
+  update(true);
 });
 
 </script>
@@ -948,6 +946,41 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
     autoRefreshToken: true
   }
 });
+  
+let categories = [];
+
+async function loadCategories() {
+  const { data, error } = await supabase
+    .from('qa_categories')
+    .select('*')
+    .order('sort_order', { ascending: true });
+
+  if (error) {
+    console.error('카테고리 불러오기 오류:', error);
+    return;
+  }
+
+  categories = data || [];
+}
+
+function renderCategoryButtons() {
+  const filters = document.getElementById('filters');
+
+  filters.innerHTML = `
+    <button class="filter active" data-filter="ALL">전체 글</button>
+  `;
+
+  categories.forEach(category => {
+    const button = document.createElement('button');
+
+    button.className = 'filter';
+    button.dataset.filter = category.code;
+    button.textContent = category.name;
+
+    filters.appendChild(button);
+  });
+}
+
 // 이미지 업로드 및 삽입 공통 기능
 function createImageEditor(id, placeholder, minHeight) {
   const editor = document.createElement('div');
@@ -1202,6 +1235,9 @@ window.addEventListener('pageshow', (event) => {
 });
 
   async function loadQuestions() {
+    await loadCategories();
+    renderCategoryButtons();
+    
   const list = document.getElementById('list');
   const count = document.getElementById('count');
   const empty = document.getElementById('empty');
@@ -1240,14 +1276,11 @@ number.textContent = String(data.length - index);
 
     const category = document.createElement('span');
     category.className = 'category';
-  const categoryNames = {
-  INTERVIEW: '인터뷰',
-  LIVE: '라이브',
-  MAGAZINE: '매거진',
-  ETC: '기타'
-};
+const categoryInfo = categories.find(
+  item => item.code === entry.category
+);
 
-category.textContent = categoryNames[entry.category] || '기타';
+category.textContent = categoryInfo?.name || '기타';
     const question = document.createElement('div');
 question.className = 'question';
 renderRichText(question, entry.question || '');
@@ -1372,7 +1405,20 @@ editForm.style.setProperty('border-top', '2px solid #e34b4b', 'important');
   article.after(editForm);
 
   document.getElementById('edit-date').value = entry.qa_date || '';
-  document.getElementById('edit-category').value = entry.category || 'ETC';
+
+const editCategorySelect = editForm.querySelector('#edit-category');
+
+editCategorySelect.innerHTML = '';
+
+categories.forEach(category => {
+  const option = document.createElement('option');
+  option.value = category.code;
+  option.textContent = category.name;
+  editCategorySelect.appendChild(option);
+});
+
+editCategorySelect.value = entry.category || 'ETC';
+
   editQuestionEditor.setHTML(entry.question || '');
 editAnswerEditor.setHTML(entry.answer || '');
   document.getElementById('edit-source').value = entry.source || '';
@@ -1486,12 +1532,240 @@ adminPanel.innerHTML = `
     cursor:pointer;
     font-family:inherit;
   ">+ 질문 추가</button>
+  
+  <button id="manage-categories" style="
+    padding:9px 15px;
+    background:#ffffff;
+    border:1px solid #dedede;
+    border-radius:2px;
+    color:#555555;
+    font-size:12px;
+    cursor:pointer;
+    font-family:inherit;
+  ">카테고리 관리</button>
 </div>
 
 `;
 
 document.querySelector('#list').before(adminPanel);
+const categoryPanel = document.createElement('div');
+categoryPanel.id = 'category-panel';
+categoryPanel.style.cssText = `
+  display:none;
+  background:#ffffff;
+  border:1px solid #e5e5e5;
+  border-top:2px solid #e34b4b;
+  padding:20px;
+  margin:16px 0;
+`;
 
+categoryPanel.innerHTML = `
+  <h3 style="font-size:16px;color:#333;margin:0 0 18px;">
+    카테고리 관리
+  </h3>
+
+  <div style="display:flex;gap:8px;margin-bottom:18px;">
+    <input id="category-name" type="text"
+      placeholder="새 카테고리 이름"
+      style="flex:1;min-width:0;padding:10px;border:1px solid #ddd;">
+    <button id="add-category" type="button"
+      style="padding:9px 14px;background:#e34b4b;color:white;border:1px solid #e34b4b;cursor:pointer;">
+      추가
+    </button>
+  </div>
+
+  <div id="category-list"></div>
+
+  <button id="close-category-panel" type="button"
+    style="margin-top:18px;padding:8px 14px;background:#fff;border:1px solid #ddd;cursor:pointer;">
+    닫기
+  </button>
+`;
+
+adminPanel.after(categoryPanel);
+function renderCategoryManagementList() {
+  const categoryList = categoryPanel.querySelector('#category-list');
+  categoryList.innerHTML = '';
+
+  categories.forEach(category => {
+    const item = document.createElement('div');
+
+    item.style.cssText = `
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:12px 0;
+      border-bottom:1px solid #eeeeee;
+      color:#444444;
+      font-size:13px;
+    `;
+
+    const name = document.createElement('span');
+    name.textContent = category.name;
+
+    const actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:6px;';
+
+    const renameButton = document.createElement('button');
+    renameButton.type = 'button';
+    renameButton.textContent = '이름 변경';
+    renameButton.style.cssText = `
+      padding:6px 10px;
+      background:#ffffff;
+      border:1px solid #dedede;
+      color:#555555;
+      cursor:pointer;
+      font-size:12px;
+    `;
+
+    if (category.code === 'ETC') {
+      renameButton.disabled = true;
+      renameButton.style.opacity = '0.4';
+      renameButton.style.cursor = 'not-allowed';
+    } else {
+      renameButton.addEventListener('click', async () => {
+        const newName = prompt('새 카테고리 이름을 입력해 주세요.', category.name);
+
+        if (newName === null) return;
+
+        const trimmedName = newName.trim();
+
+        if (!trimmedName) {
+          alert('카테고리 이름을 입력해 주세요.');
+          return;
+        }
+
+        if (categories.some(item =>
+          item.code !== category.code && item.name === trimmedName
+        )) {
+          alert('이미 존재하는 카테고리입니다.');
+          return;
+        }
+
+        const { error } = await supabase
+          .from('qa_categories')
+          .update({ name: trimmedName })
+          .eq('code', category.code);
+
+        if (error) {
+          alert('이름 변경에 실패했습니다: ' + error.message);
+          return;
+        }
+
+        await loadCategories();
+        renderCategoryManagementList();
+        renderCategoryButtons();
+        await loadQuestions();
+
+        alert('카테고리 이름이 변경되었습니다.');
+      });
+    }
+
+    actions.appendChild(renameButton);
+    const deleteButton = document.createElement('button');
+deleteButton.type = 'button';
+deleteButton.textContent = '삭제';
+deleteButton.style.cssText = `
+  padding:6px 10px;
+  background:#ffffff;
+  border:1px solid #e5bcbc;
+  color:#d9534f;
+  cursor:pointer;
+  font-size:12px;
+`;
+
+if (category.code === 'ETC') {
+  deleteButton.disabled = true;
+  deleteButton.style.opacity = '0.4';
+  deleteButton.style.cursor = 'not-allowed';
+} else {
+  deleteButton.addEventListener('click', async () => {
+    if (!confirm(
+      `"${category.name}" 카테고리를 삭제할까요?\n\n해당 카테고리의 질문은 모두 "기타"로 이동합니다.`
+    )) return;
+
+    const { error: moveError } = await supabase
+      .from('qa_entries')
+      .update({ category: 'ETC' })
+      .eq('category', category.code);
+
+    if (moveError) {
+      alert('질문 이동에 실패했습니다: ' + moveError.message);
+      return;
+    }
+
+    const { error: deleteError } = await supabase
+      .from('qa_categories')
+      .delete()
+      .eq('code', category.code);
+
+    if (deleteError) {
+      alert('카테고리 삭제에 실패했습니다: ' + deleteError.message);
+      return;
+    }
+
+    await loadCategories();
+    renderCategoryManagementList();
+    renderCategoryButtons();
+    await loadQuestions();
+
+    alert('카테고리가 삭제되었습니다.');
+  });
+}
+
+actions.appendChild(deleteButton);
+    item.appendChild(name);
+    item.appendChild(actions);
+    categoryList.appendChild(item);
+  });
+}
+
+document.getElementById('manage-categories').addEventListener('click', () => {
+  renderCategoryManagementList();
+  categoryPanel.style.display = 'block';
+});
+
+document.getElementById('close-category-panel').addEventListener('click', () => {
+  categoryPanel.style.display = 'none';
+});
+  document.getElementById('add-category').addEventListener('click', async () => {
+  const input = document.getElementById('category-name');
+  const name = input.value.trim();
+
+  if (!name) {
+    alert('카테고리 이름을 입력해 주세요.');
+    return;
+  }
+
+  if (categories.some(category => category.name === name)) {
+    alert('이미 존재하는 카테고리입니다.');
+    return;
+  }
+
+  const code = 'CAT_' + crypto.randomUUID().replace(/-/g, '').toUpperCase();
+
+  const { error } = await supabase
+    .from('qa_categories')
+    .insert({
+      code,
+      name,
+      sort_order: categories.length + 1
+    });
+
+  if (error) {
+    alert('카테고리 추가에 실패했습니다: ' + error.message);
+    return;
+  }
+
+  input.value = '';
+
+  await loadCategories();
+  renderCategoryManagementList();
+  renderCategoryButtons();
+
+  alert('카테고리가 추가되었습니다.');
+});
 document.getElementById('export-csv').addEventListener('click', async () => {
   const { data, error } = await supabase
     .from('qa_entries')
@@ -1657,10 +1931,6 @@ addForm.innerHTML = `
 
   <label>카테고리</label>
   <select id="new-category" style="display:block;width:100%;padding:10px;margin:8px 0 16px;box-sizing:border-box;border:1px solid #dddddd;border-radius:2px;">
-    <option value="INTERVIEW">INTERVIEW</option>
-    <option value="LIVE">LIVE</option>
-    <option value="MAGAZINE">MAGAZINE</option>
-    <option value="ETC">ETC</option>
   </select>
 
 <label>질문</label>
@@ -1698,6 +1968,17 @@ addForm.querySelector('#new-answer-editor')
 adminPanel.after(addForm);
 
 document.getElementById('add-question').addEventListener('click', () => {
+  const newCategorySelect = addForm.querySelector('#new-category');
+
+  newCategorySelect.innerHTML = '';
+
+  categories.forEach(category => {
+    const option = document.createElement('option');
+    option.value = category.code;
+    option.textContent = category.name;
+    newCategorySelect.appendChild(option);
+  });
+
   addForm.style.display = 'block';
   document.getElementById('form-message').textContent = '';
 });
