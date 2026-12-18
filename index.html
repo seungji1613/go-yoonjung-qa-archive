@@ -1270,6 +1270,12 @@ number.textContent = String(data.length - index);
 
     const date = document.createElement('time');
     date.className = 'date';
+   date.style.cssText = `
+  display:block;
+  font-size:11px;
+  color:#999999;
+  margin-top:5px;
+`;
     date.textContent = entry.qa_date || '';
 
     const content = document.createElement('div');
@@ -1293,9 +1299,8 @@ renderRichText(answer, entry.answer || '');
     arrow.className = 'arrow';
     arrow.textContent = '›';
 
-    content.append(category, question, answer);
-   article.append(number, category, content, date);
-
+content.append(category, question, date, answer);
+article.append(number, category, content);
     
 article.addEventListener('click', () => {
   article.classList.toggle('open');
