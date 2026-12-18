@@ -1299,7 +1299,10 @@ renderRichText(answer, entry.answer || '');
     arrow.className = 'arrow';
     arrow.textContent = '›';
 
-content.append(category, question, date, answer);
+const questionInfo = document.createElement('div');
+questionInfo.append(question, date);
+
+content.append(category, questionInfo, answer);
 article.append(number, category, content);
     
 article.addEventListener('click', () => {
