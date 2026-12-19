@@ -2476,7 +2476,7 @@ if (session) {
 
 
 
-supabase.auth.onAuthStateChange((_event, session) => {
+supabase.auth.onAuthStateChange(async (_event, session) => {
   if (session) {
     loginBox.remove();
 
@@ -2485,6 +2485,9 @@ supabase.auth.onAuthStateChange((_event, session) => {
     } else {
       adminPanel.style.display = 'none';
     }
+
+    await loadQuestions();
+
   } else {
     adminPanel.style.display = 'none';
 
