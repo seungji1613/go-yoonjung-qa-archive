@@ -822,8 +822,7 @@ function update(resetPage = false) {
     const categoryOK =
       active === 'ALL' || item.dataset.category === active;
 
-    const textOK = item.innerText.toLowerCase().includes(word);
-
+  const textOK = (item.dataset.searchText || '').includes(word);
     return categoryOK && textOK;
   });
 
@@ -1526,7 +1525,18 @@ editAnswerEditor.setHTML('');
   content.appendChild(actions);
 }
 
-
+article.dataset.searchText = [
+  entry.question || '',
+  entry.answer || '',
+  entry.source || ''
+]
+  .map(value => {
+    const temp = document.createElement('div');
+    temp.innerHTML = value;
+    return temp.textContent || '';
+  })
+  .join(' ')
+  .toLowerCase();
     list.appendChild(article);
   });
 
